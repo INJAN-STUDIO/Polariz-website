@@ -18,8 +18,8 @@
       --cyan: #22d3ee;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; line-height: 1.6; overflow-x: clip; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-x: hidden; }
+    body { margin: 0; line-height: 1.6; overflow-x: hidden; }
     .display { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
@@ -48,6 +48,12 @@
     .btn-outline:hover { border-color: rgba(255,255,255,0.34); background: rgba(255,255,255,0.08); }
     .btn-bug { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.26); color: #fff; }
     .btn-bug:hover, .btn-bug.open { border-color: rgba(103,232,249,0.65); background: rgba(34,211,238,0.12); }
+    .hdr-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mob-btn { display: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #f1f5f9; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .mob-nav { display: none; border-top: 1px solid var(--border-soft); background: #070c16; padding: 8px 18px 14px; }
+    .mob-nav.open { display: flex; flex-direction: column; }
+    .mob-nav a { display: flex; align-items: center; height: 44px; font-size: 0.92rem; font-weight: 500; color: #e2e8f0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .mob-nav a:last-child { border-bottom: 0; }
 
     main, footer { position: relative; z-index: 10; }
     section { padding: 88px 0; }
@@ -174,12 +180,56 @@
     .foot-links a { text-decoration: none; }
     .foot-links a:hover { color: #fff; text-decoration: underline; }
 
+    .why-grid > *, .dl-grid > * { min-width: 0; }
+
     @media (max-width: 900px) {
       nav { display: none; }
+      .mob-btn { display: inline-flex; }
       .why-grid, .dl-grid { grid-template-columns: 1fr; gap: 36px; }
       .feat-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
       .p-card-left { display: none; }
-      .p-card-right { right: 10px; top: 36px; width: 200px; }
+      .p-card-right { right: 12px; top: 40px; width: 208px; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .nav-row { gap: 12px; height: 60px; }
+      .brand { font-size: 0.98rem; gap: 8px; }
+      .brand img { width: 24px; height: 24px; }
+      .hdr-dl { height: 38px; padding: 0 12px; font-size: 0.78rem; }
+      section { padding: 56px 0; }
+      .hero { padding: 44px 0 56px; }
+      .injan-badge { width: 72px; height: 72px; border-radius: 20px; margin-bottom: 22px; }
+      .injan-badge img { width: 58px; height: 58px; }
+      h1 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
+      .hero-sub { font-size: 0.98rem; margin: 16px auto 26px; }
+      .hero-frame { margin-top: 34px; border-radius: 14px; }
+      .prev-head { flex-direction: column; align-items: stretch; gap: 16px; }
+      .tabs { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 3px; }
+      .tabs button { padding: 9px 4px; font-size: 0.74rem; text-align: center; }
+      .stage-box { padding: 12px; border-radius: 14px; margin-top: 20px; }
+      .stage-top { flex-wrap: wrap; gap: 10px; }
+      .monitor { aspect-ratio: auto; min-height: 300px; display: flex; flex-direction: column; }
+      .view-panel.active { min-height: 300px; }
+      .p-topbar { font-size: 10px; padding: 0 10px; }
+      .p-card-right { left: 12px; right: 12px; top: 44px; width: auto; max-width: 268px; margin: 0 auto; padding: 12px; }
+      .dock-wrap { bottom: 10px; }
+      .dock { gap: 10px; padding: 7px 14px; }
+      .dock-item img { width: 28px; height: 28px; }
+      .lock-ui { min-height: 300px; padding: 36px 16px 26px; }
+      .upd-wrap, .wel-wrap { min-height: 300px; padding: 12px; }
+      .upd-win, .wel-win { padding: 14px; border-radius: 12px; }
+      .upd-inner { padding: 12px; }
+      .dl-card { padding: 22px; border-radius: 14px; }
+      .spec-row { font-size: 0.85rem; }
+      .cmd-box { padding: 10px 12px; }
+      .cmd-box code { font-size: 0.72rem; }
+      .foot-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn, .dl-card .btn-cyan, .btn-bug { width: 100%; }
     }
   </style>
 </head>
@@ -201,7 +251,17 @@
         <a href="#features">Why Polariz</a>
         <a href="#download">Specs &amp; Download</a>
       </nav>
-      <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan">Download ISO</a>
+      <div class="hdr-right">
+        <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan hdr-dl">Download ISO</a>
+        <button type="button" class="mob-btn" id="mob-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileNav()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mob-nav" id="mob-nav" aria-label="Mobile navigation">
+      <a href="#preview" onclick="closeMobileNav()">Preview</a>
+      <a href="#features" onclick="closeMobileNav()">Why Polariz</a>
+      <a href="#download" onclick="closeMobileNav()">Specs &amp; Download</a>
     </div>
   </header>
 
@@ -565,6 +625,20 @@
       ok.appendChild(a);
       ok.style.display = 'block';
       return false;
+    }
+
+    function toggleMobileNav(){
+      var nav = document.getElementById('mob-nav');
+      var btn = document.getElementById('mob-btn');
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function closeMobileNav(){
+      var nav = document.getElementById('mob-nav');
+      var btn = document.getElementById('mob-btn');
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
     }
 
     updateStageChrome();
