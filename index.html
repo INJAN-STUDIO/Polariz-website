@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLARIZ OS — Built to stay fast</title>
+  <meta name="description" content="A free, open-source Linux desktop by INJAN made for sudden blackouts, older laptops, and limited Wi-Fi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --border: rgba(255,255,255,0.1);
+      --border-soft: rgba(255,255,255,0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; line-height: 1.6; overflow-x: clip; }
+    .display { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    a { color: inherit; }
+
+    /* Calm persistent aurora background */
+    .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 999px; filter: blur(125px); }
+    .orb-1 { width: 780px; height: 560px; top: -190px; left: -160px; background: radial-gradient(circle, rgba(6,182,212,0.18), rgba(14,116,144,0.06) 52%, transparent 75%); }
+    .orb-2 { width: 660px; height: 520px; top: 30%; right: -160px; background: radial-gradient(circle, rgba(143,107,255,0.15), rgba(56,189,248,0.05) 55%, transparent 78%); }
+    .orb-3 { width: 720px; height: 480px; bottom: -190px; left: 25%; background: radial-gradient(circle, rgba(20,184,166,0.14), transparent 75%); }
+
+    /* 3-zone header */
+    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border-soft); background: rgba(5,8,15,0.8); backdrop-filter: blur(18px); }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .brand img { width: 28px; height: 28px; object-fit: contain; mix-blend-mode: screen; }
+    nav { display: flex; align-items: center; gap: 28px; font-size: 0.875rem; font-weight: 500; color: #cbd5e1; }
+    nav a { text-decoration: none; white-space: nowrap; }
+    nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 12px; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background 160ms, border-color 160ms, color 160ms; }
+    .btn-sm { height: 40px; padding: 0 16px; border-radius: 8px; }
+    .btn-cyan { background: var(--cyan); color: #041219; }
+    .btn-cyan:hover { background: #67e8f9; }
+    .btn-outline { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.16); color: #f1f5f9; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.34); background: rgba(255,255,255,0.08); }
+    .btn-bug { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.26); color: #fff; }
+    .btn-bug:hover, .btn-bug.open { border-color: rgba(103,232,249,0.65); background: rgba(34,211,238,0.12); }
+
+    main, footer { position: relative; z-index: 10; }
+    section { padding: 88px 0; }
+    section + section { border-top: 1px solid var(--border-soft); }
+    h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+    .grad { background: linear-gradient(90deg, #67e8f9, #7dd3fc, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Hero */
+    .hero { padding: 68px 0 96px; text-align: center; }
+    .injan-badge { width: 92px; height: 92px; margin: 0 auto 30px; border-radius: 26px; background: #000; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 18px 48px -12px rgba(6,182,212,0.35); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .injan-badge img { width: 76px; height: 76px; object-fit: contain; }
+    .hero-sub { max-width: 52ch; margin: 22px auto 34px; font-size: 1.1rem; color: #cbd5e1; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .hero-frame { max-width: 980px; margin: 54px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #080e1a; box-shadow: 0 40px 100px -30px rgba(6,182,212,0.22); }
+    .hero-frame img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+
+    /* Preview section */
+    .prev-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .tabs { display: inline-flex; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); gap: 4px; }
+    .tabs button { border: 0; background: transparent; color: #cbd5e1; font-size: 0.78rem; font-weight: 500; padding: 8px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .tabs button.active { background: var(--cyan); color: #041219; font-weight: 600; }
+    .stage-box { margin-top: 28px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(8,15,27,0.9); padding: 18px; }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 0.76rem; color: #94a3b8; }
+    .stage-top strong { display: block; font-size: 0.88rem; color: #f1f5f9; }
+    .mode-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+    .mode-seg button { border: 0; background: transparent; color: #94a3b8; font-size: 0.72rem; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+    .mode-seg button.active { background: #22d3ee; color: #041219; }
+    .mode-seg button.active-warm { background: #f5f5f4; color: #1c1917; }
+    .monitor { position: relative; aspect-ratio: 16/10; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: #070b14; }
+    .monitor > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .monitor .scrim { position: absolute; inset: 0; }
+    .view-panel { display: none; position: relative; z-index: 2; width: 100%; height: 100%; }
+    .view-panel.active { display: block; }
+
+    /* Plasma Glass surfaces (Cool Arctic vs Warm Smoked Charcoal) */
+    .glass { border: 1px solid rgba(255,255,255,0.55); background: linear-gradient(180deg, rgba(232,243,255,0.32), rgba(142,181,227,0.22) 50%, rgba(72,104,150,0.34)); color: #f8fbff; box-shadow: 0 10px 28px rgba(3,10,24,0.42), inset 0 1px 0 rgba(255,255,255,0.6); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
+    .monitor.warm .glass { border-color: rgba(255,255,255,0.22); background: rgba(20,18,19,0.62); color: #fafaf9; box-shadow: 0 12px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22); backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25); }
+    .subtle { color: #dbeafe; }
+    .monitor.warm .subtle { color: #d6d3d1; }
+
+    .p-topbar { position: absolute; inset: 0 0 auto 0; height: 28px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; border-width: 0 0 1px 0; }
+    .p-dot { width: 15px; height: 15px; border-radius: 4px; background: #22d3ee; color: #041219; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 9px; }
+    .monitor.warm .p-dot { background: #e2b88f; color: #1c1917; }
+    .p-card-left { position: absolute; left: 14px; top: 48px; width: 204px; border-radius: 12px; padding: 12px; font-size: 10.5px; }
+    .p-card-right { position: absolute; right: 14px; top: 42px; width: 232px; border-radius: 12px; padding: 14px; font-size: 11px; }
+    .p-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
+    .p-slider { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin-top: 10px; padding: 3px; border-radius: 8px; background: rgba(0,0,0,0.18); }
+    .p-slider button { border: 0; background: transparent; color: inherit; font-size: 10px; font-weight: 600; padding: 6px 4px; border-radius: 6px; cursor: pointer; }
+    .p-slider button.active { background: #22d3ee; color: #041219; }
+    .monitor.warm .p-slider button.active { background: #e2b88f; color: #1c1917; }
+    .dock-wrap { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; }
+    .dock { display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px; border-radius: 999px; }
+    .dock-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: 0; padding: 0; cursor: pointer; }
+    .dock-item img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); transition: transform 150ms; }
+    .dock-item:hover img { transform: scale(1.12); }
+    .dock-dot { width: 4px; height: 4px; border-radius: 999px; background: #9af4ff; }
+    .monitor.warm .dock-dot { background: #e2b88f; }
+
+    /* Lock screen */
+    .lock-ui { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 44px 20px 36px; text-align: center; color: #ecf4ff; }
+    .lock-card { border-radius: 14px; border: 1px solid rgba(110,235,255,0.28); background: rgba(11,22,48,0.68); padding: 14px 20px; backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .lock-input { width: 170px; height: 26px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); color: #cbd5e1; font-size: 11px; line-height: 26px; text-align: left; padding: 0 10px; }
+
+    /* Updater mock */
+    .upd-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(7,11,20,0.72); }
+    .monitor.warm .upd-wrap { background: rgba(17,16,16,0.72); }
+    .upd-win { width: 100%; max-width: 420px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: rgba(13,21,34,0.95); padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+    .monitor.warm .upd-win { background: rgba(23,21,21,0.95); }
+    .upd-inner { margin-top: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,31,49,0.9); padding: 14px; font-size: 12px; }
+    .monitor.warm .upd-inner { background: rgba(34,31,30,0.92); }
+    .upd-accent { color: #22d3ee; }
+    .monitor.warm .upd-accent { color: #e2b88f; }
+    .upd-btn { background: #22d3ee; color: #041219; border: 0; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .monitor.warm .upd-btn { background: #e2b88f; color: #1c1917; }
+    .hotspot-box { margin-top: 10px; border-radius: 8px; border: 1px solid rgba(251,191,36,0.35); background: rgba(245,158,11,0.12); padding: 8px 10px; font-size: 11px; color: #fde68a; }
+
+    /* Welcome & Boot */
+    .wel-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(7,11,20,0.68); }
+    .wel-win { width: 100%; max-width: 440px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: rgba(13,21,34,0.94); padding: 22px; text-align: center; }
+    .boot-wrap { height: 100%; background: #04070d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+    .boot-wrap img { width: 64px; height: 64px; object-fit: contain; mix-blend-mode: screen; }
+    .boot-bar { width: 140px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .boot-bar i { display: block; width: 42%; height: 100%; background: linear-gradient(90deg, #22d3ee, #c4b5fd); border-radius: 999px; animation: slide 1.8s ease-in-out infinite; }
+    @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+    .wall-bar { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; font-size: 0.78rem; color: var(--muted); }
+    .wall-btn { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0; color: #94a3b8; cursor: pointer; font-size: 0.78rem; font-weight: 500; padding: 4px 0; }
+    .wall-btn.active { color: #fff; font-weight: 700; }
+    .wall-btn img { width: 32px; height: 20px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,0.22); }
+
+    /* Why Polariz */
+    .why-grid { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 56px; align-items: stretch; }
+    .why-photo { margin-top: 28px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .why-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .feat-list { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .feat-row { display: grid; grid-template-columns: 36px 190px 1fr; gap: 18px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--border); }
+    .feat-row:last-child { border-bottom: 0; }
+    .feat-row h3 { margin: 0; font-size: 1.08rem; }
+    .feat-row p { margin: 0; font-size: 0.9rem; color: #cbd5e1; }
+
+    /* Specs & Download */
+    .dl-grid { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 56px; align-items: start; }
+    dl { margin: 26px 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .spec-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .spec-row:last-child { border-bottom: 0; }
+    .spec-row dt { color: var(--muted); }
+    .spec-row dd { margin: 0; font-weight: 600; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+    .dl-card { border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(135deg, rgba(12,22,38,0.9), rgba(9,16,28,0.9)); padding: 34px; }
+    .cmd-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #05080f; overflow-x: auto; }
+    .cmd-box code { font-size: 0.78rem; color: #67e8f9; white-space: nowrap; }
+    .fb-wrap { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border); }
+    #fb-form { display: none; margin-top: 16px; }
+    #fb-form.open { display: block; }
+    input, textarea { width: 100%; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: #05080f; color: #fff; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; margin-bottom: 10px; }
+    .err { color: #fda4af; font-size: 0.78rem; margin: -4px 0 10px; display: none; }
+    #fb-ok { display: none; margin-top: 10px; font-size: 0.82rem; color: #a5f3fc; }
+
+    footer { border-top: 1px solid var(--border-soft); padding: 28px 0; font-size: 0.8rem; color: var(--muted); }
+    .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .foot-brand { display: flex; align-items: center; gap: 10px; }
+    .foot-brand img { width: 24px; height: 24px; border-radius: 5px; background: #000; object-fit: contain; padding: 2px; border: 1px solid var(--border); }
+    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .foot-links a { text-decoration: none; }
+    .foot-links a:hover { color: #fff; text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .why-grid, .dl-grid { grid-template-columns: 1fr; gap: 36px; }
+      .feat-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
+      .p-card-left { display: none; }
+      .p-card-right { right: 10px; top: 36px; width: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header>
+    <div class="wrap nav-row">
+      <a href="#top" class="brand display">
+        <img src="./images/polariz-mark-white.png" alt="" aria-hidden="true" />
+        <span>POLARIZ OS</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#preview">Preview</a>
+        <a href="#features">Why Polariz</a>
+        <a href="#download">Specs &amp; Download</a>
+      </nav>
+      <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan">Download ISO</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="injan-badge">
+          <img src="./images/injan-logo.png" alt="INJAN" />
+        </div>
+        <h1 class="display">Built to stay fast when <span class="grad">power and data don&apos;t.</span></h1>
+        <p class="hero-sub">A free, open-source Linux desktop by INJAN made for sudden blackouts, older laptops, and limited Wi-Fi.</p>
+        <div class="hero-actions">
+          <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
+          <a href="#preview" class="btn btn-outline">Try live preview &darr;</a>
+        </div>
+        <div class="hero-frame">
+          <img src="./images/polariz-hero.jpg" alt="Laptop running POLARIZ OS desktop" />
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="wrap">
+        <div class="prev-head">
+          <div>
+            <h2 class="display">See it before you install.</h2>
+            <p style="margin:6px 0 0;font-size:0.9rem;color:var(--muted)">Click through the desktop, update window, first-run setup, and boot screen.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Preview switcher">
+            <button type="button" class="active" data-tab="desktop" onclick="setTab('desktop', this)">Desktop</button>
+            <button type="button" data-tab="update" onclick="setTab('update', this)">Updates</button>
+            <button type="button" data-tab="welcome" onclick="setTab('welcome', this)">Welcome</button>
+            <button type="button" data-tab="boot" onclick="setTab('boot', this)">Boot</button>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <div class="stage-top">
+            <div>
+              <strong id="stage-label">Desktop preview</strong>
+              <span id="stage-meta">Polariz Glass &middot; Polariz Bears &middot; Arctic Glass</span>
+            </div>
+            <div class="mode-seg" id="screen-seg">
+              <button type="button" id="btn-scr-desk" class="active" onclick="setScreen('desktop')">Desktop</button>
+              <button type="button" id="btn-scr-lock" onclick="setScreen('lock')">Lock Screen</button>
+            </div>
+          </div>
+
+          <div class="monitor " id="monitor">
+            <img class="bg" id="mon-bg" src="./images/polariz-bears.png" alt="" />
+            <div class="scrim" id="mon-scrim" style="background:linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.08) 55%, rgba(0,0,0,0.28))"></div>
+
+            <!-- DESKTOP VIEW -->
+            <div class="view-panel active" id="panel-desktop">
+              <div class="p-topbar glass">
+                <div style="display:flex;align-items:center;gap:7px;font-weight:600">
+                  <span class="p-dot">P</span><span>POLARIZ OS</span>
+                </div>
+                <span class="mono subtle">14:35</span>
+                <span class="mono subtle">Wi-Fi &middot; 74%</span>
+              </div>
+
+              <div class="p-card-left glass">
+                <div style="font-weight:700;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.14)">POLARIZ OS</div>
+                <div class="p-row"><span class="subtle">Flush</span><span class="mono">5s</span></div>
+                <div class="p-row"><span class="subtle">AutoSave</span><span class="mono">1 min</span></div>
+                <div class="p-row"><span class="subtle">Shutdown</span><span class="mono">10% batt</span></div>
+                <div class="p-row"><span class="subtle">Updates</span><span class="mono">notify only</span></div>
+              </div>
+
+              <div class="p-card-right glass">
+                <div style="display:flex;justify-content:space-between;align-items:baseline">
+                  <strong>Power &amp; Battery</strong><span class="subtle" id="pwr-src" style="font-size:10px">AC / Inverter</span>
+                </div>
+                <div class="p-slider">
+                  <button type="button" onclick="setPower('saver', this)">Saver</button>
+                  <button type="button" class="active" onclick="setPower('balanced', this)">Balanced</button>
+                  <button type="button" onclick="setPower('perf', this)">Perf.</button>
+                </div>
+                <div class="p-row" style="margin-top:10px"><span class="subtle">Profile</span><span class="mono" id="pwr-prof" style="font-size:10px">resilient-ac</span></div>
+                <div class="subtle" id="pwr-note" style="margin-top:4px;font-size:10px">Fast flush safety &middot; Efficient CPU</div>
+              </div>
+
+              <div class="dock-wrap">
+                <div class="dock glass" id="dock-bar"></div>
+              </div>
+            </div>
+
+            <!-- LOCK VIEW -->
+            <div class="view-panel" id="panel-lock">
+              <div class="lock-ui">
+                <div>
+                  <div class="mono" style="font-size:clamp(2rem,4vw,3.1rem);font-weight:600;text-shadow:0 4px 18px rgba(0,0,0,0.7)">14:35</div>
+                  <div style="font-size:0.8rem;color:#cfe6ff">Friday &middot; POLARIZ OS</div>
+                </div>
+                <div class="lock-card">
+                  <div style="width:32px;height:32px;border-radius:999px;background:#146482;border:1px solid rgba(110,235,255,0.4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">P</div>
+                  <div class="lock-input">Enter password&hellip;</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UPDATE VIEW -->
+            <div class="view-panel" id="panel-update">
+              <div class="upd-wrap">
+                <div class="upd-win">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <img src="./images/polariz-logo.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:contain" />
+                      <div><strong style="font-size:13px;display:block;line-height:1.1">Software Update</strong><span style="font-size:10px;color:#94a3b8">POLARIZ OS &middot; Zero-terminal</span></div>
+                    </div>
+                    <button type="button" onclick="toggleHotspot()" id="hs-btn" style="border:1px solid rgba(251,191,36,0.4);background:rgba(245,158,11,0.14);color:#fde68a;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:600;cursor:pointer">Hotspot warning: On</button>
+                  </div>
+                  <div class="upd-inner">
+                    <span class="upd-accent" style="font-size:9px;font-weight:700;letter-spacing:0.08em">UPDATES AVAILABLE</span>
+                    <div style="font-weight:700;font-size:13px;margin-top:4px">POLARIZ OS and 3 apps ready</div>
+                    <div class="hotspot-box" id="hs-warn">You&apos;re on a metered mobile hotspot — waiting for Wi-Fi saves data.</div>
+                    <div id="lan-box" style="display:none;margin-top:10px;border-radius:8px;border:1px solid rgba(34,211,238,0.35);background:rgba(6,182,212,0.12);padding:8px 10px;font-size:11px;color:#cffafe">1 nearby POLARIZ OS PC found on Wi-Fi — app updates pull locally.</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px">
+                      <span style="font-size:11px;color:#94a3b8">Apps 64.2 MB</span>
+                      <button type="button" class="upd-btn" onclick="this.textContent='Up to date'">Download &amp; Install</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- WELCOME VIEW -->
+            <div class="view-panel" id="panel-welcome">
+              <div class="wel-wrap">
+                <div class="wel-win">
+                  <img src="./images/polariz-logo.png" alt="" style="width:46px;height:46px;border-radius:12px;object-fit:contain;margin-bottom:10px" />
+                  <h3 class="display" style="margin:0;font-size:1.3rem">Welcome to POLARIZ OS</h3>
+                  <p style="font-size:12px;color:#cbd5e1;margin:8px 0 16px">Choose your default wallpaper. No cloud account or telemetry required.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <button type="button" onclick="setWallpaper('bears')" style="border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);color:#fff;border-radius:10px;padding:6px;cursor:pointer;font-size:11px"><img src="./images/polariz-bears.png" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:4px;display:block" />Polariz Bears</button>
+                    <button type="button" onclick="setWallpaper('warm')" style="border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);color:#fff;border-radius:10px;padding:6px;cursor:pointer;font-size:11px"><img src="./images/polariz-warm.jpg" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:4px;display:block" />Warm Colors</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BOOT VIEW -->
+            <div class="view-panel" id="panel-boot">
+              <div class="boot-wrap">
+                <img src="./images/polariz-mark-white.png" alt="POLARIZ OS" />
+                <div class="boot-bar"><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wall-bar">
+          <span>Wallpaper</span>
+          <button type="button" class="wall-btn active" id="wb-bears" onclick="setWallpaper('bears')">
+            <img src="./images/polariz-bears.png" alt="" /> Polariz Bears
+          </button>
+          <button type="button" class="wall-btn " id="wb-warm" onclick="setWallpaper('warm')">
+            <img src="./images/polariz-warm.jpg" alt="" /> Warm Colors
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap why-grid">
+        <div>
+          <h2 class="display">Everything you need, nothing in the way.</h2>
+          <p style="margin-top:14px;color:var(--muted);font-size:0.95rem;max-width:40ch">Built by INJAN for everyday laptops where reliability matters more than fancy menus.</p>
+          <div class="why-photo">
+            <img src="./images/polariz-everyday.jpg" alt="Practical matte everyday laptop beside a plain notebook on a desk at dusk" />
+          </div>
+        </div>
+        <div class="feat-list">
+          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">01</span><h3 class="display">Survives sudden blackouts</h3><p>Files flush every 5 seconds and sync immediately if power drops. Updates swap cleanly, so a power cut never leaves a broken PC.</p></div>
+          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">02</span><h3 class="display">Updates without the terminal</h3><p>System and app updates live in one quiet window, warn you on mobile hotspots, and let you remind yourself tomorrow. Every release is tested before it ships.</p></div>
+          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">03</span><h3 class="display">Share updates on local Wi-Fi</h3><p>Download app updates once and pass verified copies to nearby Polariz laptops on your private Wi-Fi — saving mobile data across every machine.</p></div>
+          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">04</span><h3 class="display">Light on older hardware</h3><p>Clean frosted glass panels, a centered dock with hover previews, and smooth everyday speed even on laptops with 4 to 8 GB of RAM.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap dl-grid">
+        <div>
+          <h2 class="display">System requirements</h2>
+          <p style="margin:6px 0 0;font-size:0.9rem;color:var(--muted)">Real measured size and memory usage — no surprises.</p>
+          <dl>
+            <div class="spec-row"><dt>Installer download</dt><dd>~5.8 GB ISO</dd></div>
+            <div class="spec-row"><dt>Fresh install size</dt><dd>12–15 GB</dd></div>
+            <div class="spec-row"><dt>Recommended storage</dt><dd>64 GB+ (32 GB min)</dd></div>
+            <div class="spec-row"><dt>Memory (RAM)</dt><dd>4 GB min &middot; ~1.3 GB idle</dd></div>
+            <div class="spec-row"><dt>Price &amp; license</dt><dd>Free &amp; open source</dd></div>
+          </dl>
+        </div>
+
+        <div class="dl-card">
+          <h2 class="display" style="font-size:1.85rem">Get POLARIZ OS</h2>
+          <p style="margin:10px 0 24px;font-size:0.9rem;color:#cbd5e1;max-width:46ch">Download the installer ISO from GitHub Releases and write it to any 8 GB USB drive.</p>
+          <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
+
+          <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--border)">
+            <div style="font-size:0.78rem;color:var(--muted)">Already on Fedora Kinoite or a bootc desktop?</div>
+            <div class="cmd-box">
+              <code class="mono" id="rebase-cmd">sudo bootc switch ghcr.io/injan-studio/polariz-os:gts</code>
+              <button type="button" onclick="copyCmd(this)" style="border:0;background:transparent;color:#cbd5e1;font-size:0.75rem;font-weight:600;cursor:pointer;white-space:nowrap">Copy</button>
+            </div>
+          </div>
+
+          <div class="fb-wrap">
+            <button type="button" class="btn btn-bug" id="fb-toggle" onclick="toggleFeedback()">Report a bug or laptop model</button>
+            <form id="fb-form" onsubmit="return submitFeedback(event)" novalidate>
+              <input id="fb-email" type="email" placeholder="Your email" aria-label="Your email" />
+              <div class="err" id="err-email">Please enter a valid email address.</div>
+              <textarea id="fb-msg" rows="2" placeholder="Laptop model, issue, or idea" aria-label="Message"></textarea>
+              <div class="err" id="err-msg">Please add a short note describing your feedback or laptop model.</div>
+              <button type="submit" class="btn btn-sm" style="background:#fff;color:#05080f">Prepare GitHub issue</button>
+              <div id="fb-ok"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div class="foot-brand">
+        <img src="./images/injan-logo.png" alt="INJAN" />
+        <span>POLARIZ OS by INJAN &middot; Independent Fedora Kinoite derivative</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS" target="_blank" rel="noopener noreferrer">OS Repo</a>
+        <a href="https://docs.fedoraproject.org/en-US/legal/trademarks/" target="_blank" rel="noopener noreferrer">Trademarks</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var DOCK = [{"label":"Files","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22db%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23c9f4ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a9b8ff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gd%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.35%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233fa8f0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c3fb8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gld%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22cp%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%20fill%3D%22%232a7ae0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%20fill%3D%22url(%23gd)%22%2F%3E%3Cpath%20d%3D%22M26%204H70A22%2022%200%200%201%2092%2026V44C70%2052%2028%2052%204%2044V26A22%2022%200%200%201%2026%204Z%22%20fill%3D%22url(%23gld)%22%2F%3E%3Crect%20x%3D%224.5%22%20y%3D%224.5%22%20width%3D%2287%22%20height%3D%2287%22%20rx%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cg%20clip-path%3D%22url(%23cp)%22%3E%3Cg%20transform%3D%22translate(-1%204)%20scale(1.02)%22%3E%3Cpath%20d%3D%22M46%2019C54%2010%2064%206%2077%2011C65%2014%2061%2021%2058%2027Z%22%20fill%3D%22url(%23db)%22%2F%3E%3Cpath%20d%3D%22M6%2044C14%2041%2020%2038%2024%2032C30%2025%2044%2019%2058%2022C74%2025%2082%2040%2082%2058C82%2064%2081%2068%2079%2072C84%2068%2090%2063%2095%2057C95%2070%2088%2080%2078%2082C74%2088%2068%2090%2062%2090C66%2084%2070%2078%2072%2072C72%2060%2066%2050%2056%2046C46%2040%2036%2043%2028%2045C20%2047%2012%2047%206%2044Z%22%20fill%3D%22url(%23db)%22%2F%3E%3Cpath%20d%3D%22M10%2045C24%2046%2034%2041%2046%2041C60%2043%2068%2052%2072%2066%22%20fill%3D%22none%22%20stroke%3D%22%232a58c8%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%2074C14%2066%2026%2082%2042%2074S70%2066%2096%2076V96H0Z%22%20fill%3D%22%238fe0ff%22%20fill-opacity%3D%22.42%22%2F%3E%3Cpath%20d%3D%22M0%2074C14%2066%2026%2082%2042%2074S70%2066%2096%2076%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-opacity%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0%2084C16%2078%2028%2092%2046%2084S74%2078%2096%2086V96H0Z%22%20fill%3D%22%232a58c8%22%20fill-opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M0%2084C16%2078%2028%2092%2046%2084S74%2078%2096%2086%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-opacity%3D%22.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2260%22%20r%3D%222.4%22%20fill-opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2252%22%20r%3D%221.7%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2254%22%20r%3D%221.4%22%20fill-opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2263%22%20r%3D%221.3%22%20fill-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Crect%20x%3D%224.5%22%20y%3D%224.5%22%20width%3D%2287%22%20height%3D%2287%22%20rx%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E"},{"label":"Browser","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2364f0d2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314869a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%2220%22%2F%3E%3Cpath%20d%3D%22M28%2048h40M48%2028c-9%209-9%2031%200%2040M48%2028c9%209%209%2031%200%2040%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"LibreOffice","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd682%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eb7846%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2228%22%20y%3D%2224%22%20width%3D%2238%22%20height%3D%2248%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M36%2038h22M36%2048h22M36%2058h12%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"Konsole","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a08cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233c32b8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%2036l14%2012-14%2012%22%2F%3E%3Cpath%20d%3D%22M50%2062h18%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"Y.O.T.A.","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233ee6f5%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%238f6bff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff55b8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22n%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d2b55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b1026%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22236%22%20height%3D%22236%22%20rx%3D%2270%22%20fill%3D%22url(%23n)%22%2F%3E%3Cpath%20d%3D%22M128%2046%20C180%2046%20214%2078%20214%20122%20C214%20166%20180%20198%20128%20198%20C116%20198%20104%20196%2094%20193%20L52%20214%20L64%20174%20C49%20160%2042%20142%2042%20122%20C42%2078%2076%2046%20128%2046%20Z%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M80%20108%20q16%20-22%2032%200%20M144%20108%20q16%20-22%2032%200%22%20stroke%3D%22%230b1026%22%20stroke-width%3D%2211%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M90%20134%20q38%2056%2076%200%20z%22%20fill%3D%22%230b1026%22%20stroke%3D%22%230b1026%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"}];
+    var curTab = 'desktop';
+    var curScreen = 'desktop';
+    var isWarm = false;
+    var hotspotOn = true;
+
+    (function renderDock(){
+      var bar = document.getElementById('dock-bar');
+      DOCK.forEach(function(item){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dock-item';
+        b.title = item.label;
+        var img = document.createElement('img');
+        img.src = item.src; img.alt = item.label;
+        var dot = document.createElement('span');
+        dot.className = 'dock-dot';
+        b.appendChild(img); b.appendChild(dot);
+        bar.appendChild(b);
+      });
+    })();
+
+    function updateStageChrome(){
+      var mon = document.getElementById('monitor');
+      var bg = document.getElementById('mon-bg');
+      var seg = document.getElementById('screen-seg');
+      var meta = document.getElementById('stage-meta');
+      var label = document.getElementById('stage-label');
+      mon.classList.toggle('warm', isWarm && curScreen === 'desktop');
+      seg.style.display = curTab === 'desktop' ? 'inline-flex' : 'none';
+      if (curTab === 'desktop' && curScreen === 'lock') {
+        bg.src = './images/polariz-lock.jpg';
+        label.textContent = 'Lock screen preview';
+        meta.textContent = 'Polariz Aurora Tree lock screen';
+      } else {
+        bg.src = isWarm ? './images/polariz-warm.jpg' : './images/polariz-bears.png';
+        label.textContent = curTab === 'update' ? 'Software Update preview' : curTab === 'welcome' ? 'Welcome preview' : curTab === 'boot' ? 'Boot splash preview' : 'Desktop preview';
+        meta.textContent = isWarm ? 'Polariz Glass · Warm Colors · Smoked Glass' : 'Polariz Glass · Polariz Bears · Arctic Glass';
+      }
+      document.getElementById('btn-scr-desk').className = curScreen === 'desktop' ? (isWarm ? 'active-warm' : 'active') : '';
+      document.getElementById('btn-scr-lock').className = curScreen === 'lock' ? 'active' : '';
+      document.getElementById('wb-warm').classList.toggle('active', isWarm);
+      document.getElementById('wb-bears').classList.toggle('active', !isWarm);
+    }
+
+    function setTab(tab, btn){
+      curTab = tab;
+      document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      ['desktop','lock','update','welcome','boot'].forEach(function(id){
+        var el = document.getElementById('panel-' + id);
+        if (el) el.classList.remove('active');
+      });
+      var target = tab === 'desktop' && curScreen === 'lock' ? 'lock' : tab;
+      document.getElementById('panel-' + target).classList.add('active');
+      updateStageChrome();
+    }
+
+    function setScreen(scr){
+      curScreen = scr;
+      setTab('desktop', document.querySelector('.tabs button[data-tab="desktop"]'));
+    }
+
+    function setWallpaper(w){
+      isWarm = w === 'warm';
+      curScreen = 'desktop';
+      setTab('desktop', document.querySelector('.tabs button[data-tab="desktop"]'));
+    }
+
+    function setPower(mode, btn){
+      document.querySelectorAll('.p-slider button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var map = {
+        saver: { src: 'Battery 74%', prof: 'resilient-battery', note: 'Max battery runtime · Powersave on' },
+        balanced: { src: 'AC / Inverter', prof: 'resilient-ac', note: 'Fast flush safety · Efficient CPU' },
+        perf: { src: 'AC / Grid', prof: 'throughput-performance', note: 'Full CPU boost · Higher draw' }
+      };
+      var m = map[mode];
+      document.getElementById('pwr-src').textContent = m.src;
+      document.getElementById('pwr-prof').textContent = m.prof;
+      document.getElementById('pwr-note').textContent = m.note;
+    }
+
+    function toggleHotspot(){
+      hotspotOn = !hotspotOn;
+      document.getElementById('hs-warn').style.display = hotspotOn ? 'block' : 'none';
+      document.getElementById('lan-box').style.display = hotspotOn ? 'none' : 'block';
+      document.getElementById('hs-btn').textContent = hotspotOn ? 'Hotspot warning: On' : 'Wi-Fi mode';
+    }
+
+    function copyCmd(btn){
+      var t = document.getElementById('rebase-cmd').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = 'Copy'; }, 1800);
+    }
+
+    function toggleFeedback(){
+      var f = document.getElementById('fb-form');
+      var b = document.getElementById('fb-toggle');
+      var open = f.classList.toggle('open');
+      b.classList.toggle('open', open);
+      b.textContent = open ? 'Hide bug & feedback form' : 'Report a bug or laptop model';
+    }
+
+    function submitFeedback(e){
+      e.preventDefault();
+      var email = document.getElementById('fb-email').value.trim();
+      var msg = document.getElementById('fb-msg').value.trim();
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      var msgOk = msg.length >= 6;
+      document.getElementById('err-email').style.display = emailOk ? 'none' : 'block';
+      document.getElementById('err-msg').style.display = msgOk ? 'none' : 'block';
+      if (!emailOk || !msgOk) return false;
+      var url = 'https://github.com/INJAN-STUDIO/POLARIZ-OS/issues/new?title=' + encodeURIComponent('POLARIZ OS feedback') + '&body=' + encodeURIComponent(msg + '\n\nContact: ' + email);
+      var ok = document.getElementById('fb-ok');
+      ok.textContent = '';
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.style.cssText = 'color:#67e8f9;font-weight:600;text-decoration:underline';
+      a.textContent = 'Open pre-filled issue on INJAN-STUDIO/POLARIZ-OS';
+      ok.appendChild(a);
+      ok.style.display = 'block';
+      return false;
+    }
+
+    updateStageChrome();
+  </script>
+</body>
+</html>
