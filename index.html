@@ -18,28 +18,33 @@
       --cyan: #22d3ee;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-x: hidden; }
-    body { margin: 0; line-height: 1.6; overflow-x: hidden; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; line-height: 1.6; overflow-x: clip; min-height: 100vh; min-height: 100dvh; }
+    button, input, textarea { font-family: inherit; -webkit-appearance: none; appearance: none; }
     .display { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
     a { color: inherit; }
 
-    /* Calm persistent aurora background */
-    .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .orb { position: absolute; border-radius: 999px; filter: blur(125px); }
-    .orb-1 { width: 780px; height: 560px; top: -190px; left: -160px; background: radial-gradient(circle, rgba(6,182,212,0.18), rgba(14,116,144,0.06) 52%, transparent 75%); }
-    .orb-2 { width: 660px; height: 520px; top: 30%; right: -160px; background: radial-gradient(circle, rgba(143,107,255,0.15), rgba(56,189,248,0.05) 55%, transparent 78%); }
-    .orb-3 { width: 720px; height: 480px; bottom: -190px; left: 25%; background: radial-gradient(circle, rgba(20,184,166,0.14), transparent 75%); }
+    /* Calm aurora background — pure radial gradients (zero heavy filter:blur for smooth Firefox/Safari scrolling) */
+    .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; contain: strict; transform: translateZ(0); will-change: transform; }
+    .orb { position: absolute; border-radius: 50%; pointer-events: none; }
+    .orb-1 { width: 1000px; height: 760px; top: -280px; left: -240px; background: radial-gradient(ellipse at center, rgba(6,182,212,0.17) 0%, rgba(14,116,144,0.08) 38%, rgba(14,116,144,0.02) 58%, transparent 72%); }
+    .orb-2 { width: 900px; height: 720px; top: 22%; right: -260px; background: radial-gradient(ellipse at center, rgba(143,107,255,0.14) 0%, rgba(56,189,248,0.06) 38%, rgba(56,189,248,0.015) 58%, transparent 72%); }
+    .orb-3 { width: 960px; height: 680px; bottom: -280px; left: 18%; background: radial-gradient(ellipse at center, rgba(20,184,166,0.13) 0%, rgba(14,116,144,0.05) 38%, transparent 70%); }
 
     /* 3-zone header */
-    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border-soft); background: rgba(5,8,15,0.8); backdrop-filter: blur(18px); }
+    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(5,8,15,0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transform: translateZ(0); transition: background-color 200ms ease, border-color 200ms ease; }
+    header.scrolled { background: rgba(5,8,15,0.92); border-bottom-color: rgba(255,255,255,0.11); }
+    .scroll-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 52%, #a78bfa 100%); transform-origin: left center; transform: scaleX(0); opacity: 0.9; pointer-events: none; will-change: transform; }
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 64px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; flex-shrink: 0; isolation: isolate; }
     .brand img { width: 28px; height: 28px; object-fit: contain; mix-blend-mode: screen; }
     nav { display: flex; align-items: center; gap: 28px; font-size: 0.875rem; font-weight: 500; color: #cbd5e1; }
-    nav a { text-decoration: none; white-space: nowrap; }
-    nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
+    nav a { position: relative; text-decoration: none; white-space: nowrap; transition: color 180ms ease; }
+    nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; border-radius: 999px; background: linear-gradient(90deg, #22d3ee, #7dd3fc, #c4b5fd); transform: scaleX(0); transform-origin: left center; opacity: 0; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease; }
+    nav a:hover, nav a.active { color: #fff; }
+    nav a:hover::after, nav a.active::after { transform: scaleX(1); opacity: 1; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 12px; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background 160ms, border-color 160ms, color 160ms; }
     .btn-sm { height: 40px; padding: 0 16px; border-radius: 8px; }
     .btn-cyan { background: var(--cyan); color: #041219; }
@@ -56,7 +61,7 @@
     .mob-nav a:last-child { border-bottom: 0; }
 
     main, footer { position: relative; z-index: 10; }
-    section { padding: 88px 0; }
+    section { padding: 88px 0; scroll-margin-top: 64px; }
     section + section { border-top: 1px solid var(--border-soft); }
     h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
     h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
@@ -68,8 +73,8 @@
     .injan-badge img { width: 76px; height: 76px; object-fit: contain; }
     .hero-sub { max-width: 52ch; margin: 22px auto 34px; font-size: 1.1rem; color: #cbd5e1; }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .hero-frame { max-width: 980px; margin: 54px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #080e1a; box-shadow: 0 40px 100px -30px rgba(6,182,212,0.22); }
-    .hero-frame img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .hero-frame { max-width: 980px; margin: 54px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #080e1a; box-shadow: 0 40px 100px -30px rgba(6,182,212,0.22); will-change: transform; }
+    .hero-frame img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; will-change: transform; }
 
     /* Preview section */
     .prev-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
@@ -89,9 +94,9 @@
     .view-panel { display: none; position: relative; z-index: 2; width: 100%; height: 100%; }
     .view-panel.active { display: block; }
 
-    /* Plasma Glass surfaces (Cool Arctic vs Warm Smoked Charcoal) */
-    .glass { border: 1px solid rgba(255,255,255,0.55); background: linear-gradient(180deg, rgba(232,243,255,0.32), rgba(142,181,227,0.22) 50%, rgba(72,104,150,0.34)); color: #f8fbff; box-shadow: 0 10px 28px rgba(3,10,24,0.42), inset 0 1px 0 rgba(255,255,255,0.6); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
-    .monitor.warm .glass { border-color: rgba(255,255,255,0.22); background: rgba(20,18,19,0.62); color: #fafaf9; box-shadow: 0 12px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22); backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25); }
+    /* Plasma Glass surfaces (Cool Arctic vs Warm Smoked Charcoal — GPU-friendly blur across Blink/Gecko/WebKit) */
+    .glass { border: 1px solid rgba(255,255,255,0.52); background: linear-gradient(180deg, rgba(232,243,255,0.34), rgba(142,181,227,0.24) 50%, rgba(72,104,150,0.38)); color: #f8fbff; box-shadow: 0 10px 28px rgba(3,10,24,0.4), inset 0 1px 0 rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(12px) saturate(1.35); backdrop-filter: blur(12px) saturate(1.35); }
+    .monitor.warm .glass { border-color: rgba(255,255,255,0.22); background: rgba(20,18,19,0.68); color: #fafaf9; box-shadow: 0 12px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); }
     .subtle { color: #dbeafe; }
     .monitor.warm .subtle { color: #d6d3d1; }
 
@@ -108,14 +113,14 @@
     .dock-wrap { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; }
     .dock { display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px; border-radius: 999px; }
     .dock-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: 0; padding: 0; cursor: pointer; }
-    .dock-item img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); transition: transform 150ms; }
-    .dock-item:hover img { transform: scale(1.12); }
+    .dock-item img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.42)); transition: transform 150ms ease; will-change: transform; }
+    .dock-item:hover img { transform: scale(1.12) translateZ(0); }
     .dock-dot { width: 4px; height: 4px; border-radius: 999px; background: #9af4ff; }
     .monitor.warm .dock-dot { background: #e2b88f; }
 
     /* Lock screen */
     .lock-ui { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 44px 20px 36px; text-align: center; color: #ecf4ff; }
-    .lock-card { border-radius: 14px; border: 1px solid rgba(110,235,255,0.28); background: rgba(11,22,48,0.68); padding: 14px 20px; backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .lock-card { border-radius: 14px; border: 1px solid rgba(110,235,255,0.28); background: rgba(11,22,48,0.74); padding: 14px 20px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .lock-input { width: 170px; height: 26px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); color: #cbd5e1; font-size: 11px; line-height: 26px; text-align: left; padding: 0 10px; }
 
     /* Updater mock */
@@ -209,8 +214,11 @@
       .tabs button { padding: 9px 4px; font-size: 0.74rem; text-align: center; }
       .stage-box { padding: 12px; border-radius: 14px; margin-top: 20px; }
       .stage-top { flex-wrap: wrap; gap: 10px; }
-      .monitor { aspect-ratio: auto; min-height: 300px; display: flex; flex-direction: column; }
+      .monitor { aspect-ratio: auto; min-height: 300px; display: grid; grid-template-columns: 1fr; }
       .view-panel.active { min-height: 300px; }
+      .glass { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(24,42,72,0.58); }
+      .monitor.warm .glass { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(20,18,19,0.76); }
+      input, textarea { font-size: 16px; }
       .p-topbar { font-size: 10px; padding: 0 10px; }
       .p-card-right { left: 12px; right: 12px; top: 44px; width: auto; max-width: 268px; margin: 0 auto; padding: 12px; }
       .dock-wrap { bottom: 10px; }
@@ -231,16 +239,35 @@
       .hero-actions { flex-direction: column; align-items: stretch; }
       .hero-actions .btn, .dl-card .btn-cyan, .btn-bug { width: 100%; }
     }
+
+    /* Fresh, crisp scroll choreography (compositor-only, progressive enhancement) */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-in { animation: heroIn 680ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--in-delay, 0ms); }
+      @keyframes heroIn {
+        from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.99); }
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+      .has-reveal [data-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0) scale(0.985);
+        transition: opacity 580ms cubic-bezier(0.16, 1, 0.3, 1), transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--rv-delay, 0ms);
+      }
+      .has-reveal [data-reveal="scale"] { transform: translate3d(0, 18px, 0) scale(0.972); }
+      .has-reveal [data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      .has-reveal [data-reveal-img] { transform: scale(1.06); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+      .has-reveal .is-visible [data-reveal-img] { transform: scale(1); }
+    }
   </style>
 </head>
 <body>
-  <div class="aurora" aria-hidden="true">
+  <div class="aurora" id="aurora" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <header>
+  <header id="site-hdr">
     <div class="wrap nav-row">
       <a href="#top" class="brand display">
         <img src="./images/polariz-mark-white.png" alt="" aria-hidden="true" />
@@ -263,29 +290,32 @@
       <a href="#features" onclick="closeMobileNav()">Why Polariz</a>
       <a href="#download" onclick="closeMobileNav()">Specs &amp; Download</a>
     </div>
+    <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="wrap">
-        <div class="injan-badge">
+        <div class="injan-badge hero-in" style="--in-delay:0ms">
           <img src="./images/injan-logo.png" alt="INJAN" />
         </div>
-        <h1 class="display">Built to stay fast when <span class="grad">power and data don&apos;t.</span></h1>
-        <p class="hero-sub">A free, open-source Linux desktop by INJAN made for sudden blackouts, older laptops, and limited Wi-Fi.</p>
-        <div class="hero-actions">
+        <h1 class="display hero-in" style="--in-delay:60ms">Built to stay fast when <span class="grad">power and data don&apos;t.</span></h1>
+        <p class="hero-sub hero-in" style="--in-delay:120ms">A free, open-source Linux desktop by INJAN made for sudden blackouts, older laptops, and limited Wi-Fi.</p>
+        <div class="hero-actions hero-in" style="--in-delay:170ms">
           <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
           <a href="#preview" class="btn btn-outline">Try live preview &darr;</a>
         </div>
-        <div class="hero-frame">
-          <img src="./images/polariz-hero.jpg" alt="Laptop running POLARIZ OS desktop" />
+        <div class="hero-in" style="--in-delay:220ms">
+          <div class="hero-frame" id="hero-frame">
+            <img id="hero-img" src="./images/polariz-hero.jpg" alt="Laptop running POLARIZ OS desktop" />
+          </div>
         </div>
       </div>
     </section>
 
     <section id="preview">
       <div class="wrap">
-        <div class="prev-head">
+        <div class="prev-head" data-reveal>
           <div>
             <h2 class="display">See it before you install.</h2>
             <p style="margin:6px 0 0;font-size:0.9rem;color:var(--muted)">Click through the desktop, update window, first-run setup, and boot screen.</p>
@@ -298,7 +328,7 @@
           </div>
         </div>
 
-        <div class="stage-box">
+        <div class="stage-box" data-reveal="scale" style="--rv-delay:70ms">
           <div class="stage-top">
             <div>
               <strong id="stage-label">Desktop preview</strong>
@@ -429,17 +459,19 @@
     <section id="features">
       <div class="wrap why-grid">
         <div>
-          <h2 class="display">Everything you need, nothing in the way.</h2>
-          <p style="margin-top:14px;color:var(--muted);font-size:0.95rem;max-width:40ch">Built by INJAN for everyday laptops where reliability matters more than fancy menus.</p>
-          <div class="why-photo">
-            <img src="./images/polariz-everyday.jpg" alt="Practical matte everyday laptop beside a plain notebook on a desk at dusk" />
+          <div data-reveal>
+            <h2 class="display">Everything you need, nothing in the way.</h2>
+            <p style="margin-top:14px;color:var(--muted);font-size:0.95rem;max-width:40ch">Built by INJAN for everyday laptops where reliability matters more than fancy menus.</p>
+          </div>
+          <div class="why-photo" data-reveal="scale" style="--rv-delay:90ms">
+            <img data-reveal-img src="./images/polariz-everyday.jpg" alt="Practical matte everyday laptop beside a plain notebook on a desk at dusk" />
           </div>
         </div>
         <div class="feat-list">
-          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">01</span><h3 class="display">Survives sudden blackouts</h3><p>Files flush every 5 seconds and sync immediately if power drops. Updates swap cleanly, so a power cut never leaves a broken PC.</p></div>
-          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">02</span><h3 class="display">Updates without the terminal</h3><p>System and app updates live in one quiet window, warn you on mobile hotspots, and let you remind yourself tomorrow. Every release is tested before it ships.</p></div>
-          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">03</span><h3 class="display">Share updates on local Wi-Fi</h3><p>Download app updates once and pass verified copies to nearby Polariz laptops on your private Wi-Fi — saving mobile data across every machine.</p></div>
-          <div class="feat-row"><span class="mono" style="font-size:0.75rem;color:#67e8f9">04</span><h3 class="display">Light on older hardware</h3><p>Clean frosted glass panels, a centered dock with hover previews, and smooth everyday speed even on laptops with 4 to 8 GB of RAM.</p></div>
+          <div class="feat-row" data-reveal style="--rv-delay:0ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">01</span><h3 class="display">Survives sudden blackouts</h3><p>Files flush every 5 seconds and sync immediately if power drops. Updates swap cleanly, so a power cut never leaves a broken PC.</p></div>
+          <div class="feat-row" data-reveal style="--rv-delay:65ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">02</span><h3 class="display">Updates without the terminal</h3><p>System and app updates live in one quiet window, warn you on mobile hotspots, and let you remind yourself tomorrow. Every release is tested before it ships.</p></div>
+          <div class="feat-row" data-reveal style="--rv-delay:130ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">03</span><h3 class="display">Share updates on local Wi-Fi</h3><p>Download app updates once and pass verified copies to nearby Polariz laptops on your private Wi-Fi — saving mobile data across every machine.</p></div>
+          <div class="feat-row" data-reveal style="--rv-delay:195ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">04</span><h3 class="display">Light on older hardware</h3><p>Clean frosted glass panels, a centered dock with hover previews, and smooth everyday speed even on laptops with 4 to 8 GB of RAM.</p></div>
         </div>
       </div>
     </section>
@@ -447,18 +479,20 @@
     <section id="download">
       <div class="wrap dl-grid">
         <div>
-          <h2 class="display">System requirements</h2>
-          <p style="margin:6px 0 0;font-size:0.9rem;color:var(--muted)">Real measured size and memory usage — no surprises.</p>
+          <div data-reveal>
+            <h2 class="display">System requirements</h2>
+            <p style="margin:6px 0 0;font-size:0.9rem;color:var(--muted)">Real measured size and memory usage — no surprises.</p>
+          </div>
           <dl>
-            <div class="spec-row"><dt>Installer download</dt><dd>~5.8 GB ISO</dd></div>
-            <div class="spec-row"><dt>Fresh install size</dt><dd>12–15 GB</dd></div>
-            <div class="spec-row"><dt>Recommended storage</dt><dd>64 GB+ (32 GB min)</dd></div>
-            <div class="spec-row"><dt>Memory (RAM)</dt><dd>4 GB min &middot; ~1.3 GB idle</dd></div>
-            <div class="spec-row"><dt>Price &amp; license</dt><dd>Free &amp; open source</dd></div>
+            <div class="spec-row" data-reveal style="--rv-delay:0ms"><dt>Installer download</dt><dd>~5.8 GB ISO</dd></div>
+            <div class="spec-row" data-reveal style="--rv-delay:45ms"><dt>Fresh install size</dt><dd>12–15 GB</dd></div>
+            <div class="spec-row" data-reveal style="--rv-delay:90ms"><dt>Recommended storage</dt><dd>64 GB+ (32 GB min)</dd></div>
+            <div class="spec-row" data-reveal style="--rv-delay:135ms"><dt>Memory (RAM)</dt><dd>4 GB min &middot; ~1.3 GB idle</dd></div>
+            <div class="spec-row" data-reveal style="--rv-delay:180ms"><dt>Price &amp; license</dt><dd>Free &amp; open source</dd></div>
           </dl>
         </div>
 
-        <div class="dl-card">
+        <div class="dl-card" data-reveal="scale" style="--rv-delay:80ms">
           <h2 class="display" style="font-size:1.85rem">Get POLARIZ OS</h2>
           <p style="margin:10px 0 24px;font-size:0.9rem;color:#cbd5e1;max-width:46ch">Download the installer ISO from GitHub Releases and write it to any 8 GB USB drive.</p>
           <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
@@ -642,6 +676,74 @@
     }
 
     updateStageChrome();
+
+    (function initScrollEffects(){
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reveals = document.querySelectorAll('[data-reveal]');
+      if (!reduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('has-reveal');
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        reveals.forEach(function(el){ io.observe(el); });
+      } else {
+        reveals.forEach(function(el){ el.classList.add('is-visible'); });
+      }
+
+      var hdr = document.getElementById('site-hdr');
+      var bar = document.getElementById('scroll-bar');
+      var aurora = document.getElementById('aurora');
+      var heroFrame = document.getElementById('hero-frame');
+      var heroImg = document.getElementById('hero-img');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('header nav a'));
+      var sectionIds = ['preview', 'features', 'download'];
+      var sections = sectionIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+      var raf = 0;
+
+      function tick(){
+        raf = 0;
+        var y = window.scrollY || window.pageYOffset || 0;
+        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var p = Math.min(1, Math.max(0, y / max));
+        if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        if (hdr) hdr.classList.toggle('scrolled', y > 16);
+
+        var probe = y + window.innerHeight * 0.34;
+        var active = '';
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].offsetTop <= probe) active = '#' + sections[i].id;
+        }
+        navLinks.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === active);
+        });
+
+        if (!reduced && window.innerWidth > 640) {
+          var aShift = Math.min(y * 0.08, 96);
+          if (aurora) aurora.style.transform = 'translate3d(0, ' + (-aShift).toFixed(2) + 'px, 0)';
+          var hRange = Math.max(window.innerHeight * 1.15, 760);
+          var ht = Math.min(1, Math.max(0, y / hRange));
+          if (heroFrame) heroFrame.style.transform = 'translate3d(0, ' + (ht * 28).toFixed(2) + 'px, 0) scale(' + (1 - ht * 0.022).toFixed(4) + ')';
+          if (heroImg) heroImg.style.transform = 'translate3d(0, ' + (ht * -20).toFixed(2) + 'px, 0) scale(1.055)';
+        } else {
+          if (aurora) aurora.style.transform = '';
+          if (heroFrame) heroFrame.style.transform = '';
+          if (heroImg) heroImg.style.transform = '';
+        }
+      }
+
+      function schedule(){
+        if (!raf) raf = window.requestAnimationFrame(tick);
+      }
+
+      tick();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+    })();
   </script>
 </body>
 </html>
