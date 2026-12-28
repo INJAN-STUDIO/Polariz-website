@@ -173,6 +173,8 @@
     .aud-col:last-child { padding-right: 0; border-right: 0; }
     .aud-col h3 { margin: 0; font-size: 1.08rem; }
     .aud-col p { margin: 10px 0 0; font-size: 0.88rem; color: #cbd5e1; line-height: 1.6; }
+    .aud-photo { margin-bottom: 18px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #080e1a; }
+    .aud-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 
     .cmp-scroll { margin-top: 48px; overflow-x: auto; }
     .cmp-table { width: 100%; min-width: 540px; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
@@ -184,6 +186,8 @@
     .cmp-table td.bad { color: var(--muted); padding-right: 0; }
 
     .faq-grid { display: grid; grid-template-columns: 0.78fr 1.4fr; gap: 56px; align-items: start; }
+    .faq-photo { margin-top: 26px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #080e1a; }
+    .faq-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
     .faq-list { border-top: 1px solid var(--border); }
     .faq-item { border-bottom: 1px solid var(--border); }
     .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 0.96rem; font-weight: 600; color: #fff; transition: color 160ms ease; }
@@ -510,7 +514,7 @@
             <p style="margin-top:14px;color:var(--muted);font-size:0.95rem;max-width:40ch">Built by INJAN for everyday laptops where reliability matters more than fancy menus.</p>
           </div>
           <div class="why-photo" data-reveal="scale" style="--rv-delay:90ms">
-            <img data-reveal-img src="./images/polariz-everyday.jpg" alt="Practical matte everyday laptop beside a plain notebook on a desk at dusk" />
+            <img data-reveal-img loading="lazy" src="./images/polariz-blackout.jpg" alt="Desktop PC staying calmly on beside a warm desk lamp on a wooden table during a rainy night power outage" />
           </div>
         </div>
         <div class="feat-list">
@@ -531,14 +535,17 @@
 
         <div class="aud-grid">
           <div class="aud-col" data-reveal style="--rv-delay:0ms">
+            <div class="aud-photo"><img data-reveal-img loading="lazy" src="./images/polariz-campus.jpg" alt="Quiet library oak desk with a charcoal linen notebook, matte black pen, headphones, and insulated tumbler at dusk" /></div>
             <h3 class="display">Students &amp; campus laptops</h3>
             <p>Write essays, open slides, and switch classes without surprise forced restarts or losing unsaved drafts when the battery drops.</p>
           </div>
           <div class="aud-col" data-reveal style="--rv-delay:65ms">
+            <div class="aud-photo"><img data-reveal-img loading="lazy" src="./images/polariz-team.jpg" alt="Three young Black teammates smiling lightly while collaborating around a laptop with a young man on the right side" /></div>
             <h3 class="display">Small teams &amp; shared labs</h3>
             <p>Download app updates once and pass verified copies over local Wi-Fi so multiple laptops stay current without draining mobile data.</p>
           </div>
           <div class="aud-col" data-reveal style="--rv-delay:130ms">
+            <div class="aud-photo"><img data-reveal-img loading="lazy" src="./images/polariz-old-pc.jpg" alt="Hand-inked cross-hatched illustration of a classic desktop computer, keyboard, and mouse on dark slate drafting paper" /></div>
             <h3 class="display">Older everyday PCs</h3>
             <p>Give 4 to 8 GB laptops a clean, fast second life instead of replacing working hardware just to keep up with heavier systems.</p>
           </div>
@@ -613,6 +620,9 @@
         <div data-reveal>
           <h2 class="display">Common questions</h2>
           <p style="margin-top:10px;color:var(--muted);font-size:0.9rem">Straight answers before you download — no fine print.</p>
+          <div class="faq-photo" data-reveal="scale" style="--rv-delay:90ms">
+            <img data-reveal-img loading="lazy" src="./images/polariz-faq-art.jpg" alt="Understated hand-inked cross-hatched question mark illustration on dark drafting paper" />
+          </div>
         </div>
         <div class="faq-list">
           <details class="faq-item" open data-reveal style="--rv-delay:0ms">
@@ -625,7 +635,7 @@
           </details>
           <details class="faq-item" data-reveal style="--rv-delay:80ms">
             <summary>Do I need to know Linux terminal commands?</summary>
-            <p>No. Updates, power profiles, hotspot warnings, Wi-Fi sharing, and wallpaper setup all live in simple, plain-English windows.</p>
+            <p>No. Updates, power profiles, hotspot warnings, Wi-Fi sharing, and wallpaper setup all live in simple, plain-English windows — and the built-in Y.O.T.A. companion assistant is right there to help you whenever you need a hand.</p>
           </details>
           <details class="faq-item" data-reveal style="--rv-delay:120ms">
             <summary>What happens if power goes out during an update?</summary>
