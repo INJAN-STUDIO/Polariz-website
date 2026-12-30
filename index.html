@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>POLARIZ OS — Built to stay fast</title>
-  <meta name="description" content="A free, open-source Linux desktop by INJAN made for sudden blackouts, older laptops, and limited Wi-Fi." />
+  <title>Polariz OS — Built to stay fast</title>
+  <meta name="description" content="A free, open-source Linux desktop family by INJAN: Polariz-Lite for low-end PCs and Polariz Boreal coming soon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Chakra+Petch:ital,wght@1,600;1,700&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #05080f;
@@ -23,6 +23,11 @@
     button, input, textarea { font-family: inherit; -webkit-appearance: none; appearance: none; }
     .display { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+    .ed-wordmark { margin: 0; display: inline-flex; align-items: baseline; justify-content: center; font-size: clamp(1.45rem, 2.2vw, 1.7rem); line-height: 1; white-space: nowrap; }
+    .ed-polariz { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; font-weight: 700; letter-spacing: -0.025em; color: #ffffff; }
+    .ed-lite { font-family: "Chakra Petch", "Plus Jakarta Sans", sans-serif; font-style: italic; font-size: 0.9em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-right: 3px; background: linear-gradient(90deg, #e8fcff 0%, #29f0ff 48%, #56a8ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(41,240,255,0.65)); }
+    .ed-lite .ed-dash { margin: 0 0.08em; font-style: normal; color: rgba(165,243,252,0.6); }
+    .ed-boreal { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-style: italic; font-variation-settings: "SOFT" 80, "WONK" 1; font-weight: 600; font-size: 1.12em; letter-spacing: 0.01em; margin-left: 0.2em; padding-right: 3px; background: linear-gradient(90deg, #b414e9 0%, #2605f7 50%, #2605f7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 6px rgba(38,5,247,0.45)); }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
     a { color: inherit; }
 
@@ -76,12 +81,45 @@
     .hero-frame { max-width: 980px; margin: 54px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #080e1a; box-shadow: 0 40px 100px -30px rgba(6,182,212,0.22); will-change: transform; }
     .hero-frame img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; will-change: transform; }
 
-    /* Preview section */
-    .prev-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
-    .tabs { display: inline-flex; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); gap: 4px; }
-    .tabs button { border: 0; background: transparent; color: #cbd5e1; font-size: 0.78rem; font-weight: 500; padding: 8px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
-    .tabs button.active { background: var(--cyan); color: #041219; font-weight: 600; }
-    .stage-box { margin-top: 28px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(8,15,27,0.9); padding: 18px; }
+    /* Editions — dual split atmosphere: Ice Cyan (Lite) vs. Aurora Violet (Boreal) */
+    #editions { position: relative; overflow-x: clip; background: linear-gradient(105deg, #061822 0%, #07101c 46%, #120d22 58%, #1a0f2c 100%); }
+    #editions::before { content: ''; position: absolute; left: -96px; top: 30%; width: 520px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,0.12) 0%, transparent 70%); pointer-events: none; }
+    #editions::after { content: ''; position: absolute; right: -96px; top: 30%; width: 520px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(167,139,250,0.13) 0%, transparent 70%); pointer-events: none; }
+    #editions > .wrap { position: relative; z-index: 1; }
+    .ed-head { max-width: 42rem; margin: 0 auto; text-align: center; }
+    .ed-grid { margin-top: 52px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .ed-card { display: flex; flex-direction: column; justify-content: space-between; padding: 44px 44px 40px 0; border-right: 1px solid rgba(255,255,255,0.12); }
+    .ed-card:last-child { padding: 44px 0 40px 44px; border-right: 0; }
+    .ed-logo-wrap { position: relative; width: fit-content; margin: 0 auto; }
+    .ed-halo { position: absolute; inset: -28px; border-radius: 50%; pointer-events: none; }
+    .ed-halo.cyan { background: radial-gradient(circle, rgba(34,211,238,0.28) 0%, transparent 70%); }
+    .ed-halo.violet { background: radial-gradient(circle, rgba(167,139,250,0.28) 0%, transparent 70%); }
+    .ed-logo { position: relative; width: 204px; height: 204px; border-radius: 26px; background: #000; border: 1px solid rgba(196,181,253,0.45); box-shadow: 0 18px 46px -14px rgba(139,92,246,0.45); padding: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .ed-logo.cyan { border-color: rgba(103,232,249,0.45); box-shadow: 0 18px 46px -14px rgba(34,211,238,0.45); }
+    .ed-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .ed-intro { margin-top: 24px; text-align: center; }
+    .ed-meta { margin: 0; font-size: 0.76rem; color: rgba(221,214,254,0.85); }
+    .ed-meta.hl { color: rgba(165,243,252,0.88); }
+    .ed-card p.ed-desc { max-width: 44ch; margin: 14px auto 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.62; }
+    .ed-specs { margin: 30px 0 0; border-top: 1px solid rgba(221,214,254,0.16); font-size: 0.78rem; }
+    .ed-card.lite .ed-specs { border-top-color: rgba(165,243,252,0.16); }
+    .ed-spec { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid rgba(221,214,254,0.12); }
+    .ed-card.lite .ed-spec { border-bottom-color: rgba(165,243,252,0.12); }
+    .ed-spec:last-child { border-bottom: 0; }
+    .ed-spec dt { color: rgba(237,233,254,0.65); }
+    .ed-card.lite .ed-spec dt { color: rgba(207,250,254,0.65); }
+    .ed-spec dd { margin: 0; font-weight: 600; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+    .ed-foot { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-height: 40px; text-align: center; font-size: 0.8rem; color: rgba(221,214,254,0.78); }
+
+    /* Preview — deep sapphire ocean theater */
+    #preview { position: relative; overflow-x: clip; border-top-color: rgba(125,211,252,0.16); background: linear-gradient(180deg, #07142a 0%, #0b1e3b 52%, #061123 100%); }
+    #preview::before { content: ''; position: absolute; left: 50%; top: 50%; width: 900px; height: 560px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(56,189,248,0.14) 0%, transparent 70%); pointer-events: none; }
+    #preview > .wrap { position: relative; z-index: 1; }
+    .prev-head { max-width: 42rem; margin: 0 auto; text-align: center; }
+    .tabs { display: inline-flex; margin-top: 26px; padding: 4px; border-radius: 12px; border: 1px solid rgba(125,211,252,0.22); background: rgba(12,74,110,0.45); gap: 4px; }
+    .tabs button { border: 0; background: transparent; color: rgba(224,242,254,0.8); font-size: 0.78rem; font-weight: 500; padding: 8px 16px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .tabs button.active { background: #38bdf8; color: #041219; font-weight: 600; }
+    .stage-box { max-width: 1040px; margin: 30px auto 0; border-radius: 24px; border: 1px solid rgba(125,211,252,0.22); background: rgba(6,16,33,0.92); box-shadow: 0 38px 100px -34px rgba(56,189,248,0.28); padding: 18px; }
     .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 0.76rem; color: #94a3b8; }
     .stage-top strong { display: block; font-size: 0.88rem; color: #f1f5f9; }
     .mode-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
@@ -139,8 +177,12 @@
     /* Welcome & Boot */
     .wel-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(7,11,20,0.68); }
     .wel-win { width: 100%; max-width: 440px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: rgba(13,21,34,0.94); padding: 22px; text-align: center; }
-    .boot-wrap { height: 100%; background: #04070d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
-    .boot-wrap img { width: 64px; height: 64px; object-fit: contain; mix-blend-mode: screen; }
+    .boot-wrap { position: relative; height: 100%; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; overflow: hidden; }
+    .boot-wrap img { width: 156px; height: 156px; object-fit: contain; }
+    .boot-wrap canvas { display: block; width: 100%; height: 100%; }
+    .boot-ctrls { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; z-index: 4; }
+    .boot-ctrls button { border: 1px solid rgba(255,255,255,0.22); background: rgba(7,12,22,0.78); color: #e2e8f0; border-radius: 8px; padding: 6px 11px; font-size: 11px; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px); }
+    .boot-ctrls button.primary { background: #22d3ee; color: #041219; border-color: #22d3ee; }
     .boot-bar { width: 140px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
     .boot-bar i { display: block; width: 42%; height: 100%; background: linear-gradient(90deg, #22d3ee, #c4b5fd); border-radius: 999px; animation: slide 1.8s ease-in-out infinite; }
     @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
@@ -150,71 +192,93 @@
     .wall-btn.active { color: #fff; font-weight: 700; }
     .wall-btn img { width: 32px; height: 20px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,0.22); }
 
-    /* Why Polariz */
-    .why-grid { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 56px; align-items: stretch; }
-    .why-photo { margin-top: 28px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-    .why-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-    .feat-list { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .feat-row { display: grid; grid-template-columns: 36px 190px 1fr; gap: 18px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--border); }
-    .feat-row:last-child { border-bottom: 0; }
-    .feat-row h3 { margin: 0; font-size: 1.08rem; }
-    .feat-row p { margin: 0; font-size: 0.9rem; color: #cbd5e1; }
+    /* Why Polariz — warm lantern amber dusk */
+    #features { position: relative; overflow-x: clip; border-top-color: rgba(253,230,138,0.15); background: linear-gradient(180deg, #110d09 0%, #19130c 54%, #0e0b08 100%); }
+    #features::before { content: ''; position: absolute; right: -96px; top: 40px; width: 620px; height: 440px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(245,158,11,0.12) 0%, transparent 70%); pointer-events: none; }
+    #features > .wrap { position: relative; z-index: 1; }
+    #features h2, #features h3 { color: #fffbeb; }
+    .why-top { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 52px; align-items: center; }
+    .why-photo { border-radius: 16px; overflow: hidden; border: 1px solid rgba(253,230,138,0.2); box-shadow: 0 24px 70px -28px rgba(245,158,11,0.28); }
+    .why-photo img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .feat-grid { margin-top: 52px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px 44px; }
+    .feat-item { border-top: 1px solid rgba(253,230,138,0.22); padding-top: 22px; }
+    .feat-num { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.04em; color: rgba(252,211,77,0.8); font-variant-numeric: tabular-nums; line-height: 1; }
+    .feat-item h3 { margin: 12px 0 0; font-size: 1.22rem; }
+    .feat-item p { margin: 8px 0 0; max-width: 50ch; font-size: 0.9rem; color: #d6d3d1; line-height: 1.6; }
 
-    /* Proof strip, Compare & FAQ */
+    /* Proof strip, Deep Boreal Emerald Compare & Slate FAQ */
     .proof-strip { max-width: 900px; margin: 48px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .proof-item { padding: 22px 20px; text-align: center; border-right: 1px solid var(--border); }
     .proof-item:last-child { border-right: 0; }
     .proof-item strong { display: block; font-size: 1.12rem; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
     .proof-item span { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
 
-    .aud-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .aud-col { padding: 28px 26px; border-right: 1px solid var(--border); }
-    .aud-col:first-child { padding-left: 0; }
-    .aud-col:last-child { padding-right: 0; border-right: 0; }
-    .aud-col h3 { margin: 0; font-size: 1.08rem; }
-    .aud-col p { margin: 10px 0 0; font-size: 0.88rem; color: #cbd5e1; line-height: 1.6; }
-    .aud-photo { margin-bottom: 18px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #080e1a; }
-    .aud-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    #compare { position: relative; overflow-x: clip; border-top-color: rgba(167,243,208,0.16); background: linear-gradient(180deg, #061513 0%, #08201c 54%, #051210 100%); }
+    #compare::before { content: ''; position: absolute; left: -96px; bottom: 80px; width: 660px; height: 480px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(52,211,153,0.1) 0%, transparent 70%); pointer-events: none; }
+    #compare > .wrap { position: relative; z-index: 1; }
+    #compare h2, #compare h3 { color: #ecfdf5; }
+    .aud-list { margin-top: 52px; display: flex; flex-direction: column; gap: 52px; }
+    .aud-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 48px; align-items: center; }
+    .aud-row.flip .aud-photo { order: 2; }
+    .aud-row.flip .aud-copy { order: 1; }
+    .aud-photo { border-radius: 16px; overflow: hidden; border: 1px solid rgba(167,243,208,0.18); background: #051411; }
+    .aud-photo img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .aud-copy .idx { font-size: 0.75rem; color: rgba(110,231,183,0.9); }
+    .aud-copy h3 { margin: 8px 0 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .aud-copy p { margin: 12px 0 0; max-width: 44ch; font-size: 0.95rem; color: rgba(240,253,250,0.82); line-height: 1.65; }
 
-    .cmp-scroll { margin-top: 48px; overflow-x: auto; }
+    .cmp-sheet { margin-top: 60px; border-radius: 18px; border: 1px solid rgba(167,243,208,0.18); background: rgba(6,24,21,0.85); overflow: hidden; }
+    .cmp-scroll { overflow-x: auto; }
     .cmp-table { width: 100%; min-width: 540px; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
-    .cmp-table th { padding: 0 16px 14px 0; border-bottom: 1px solid rgba(255,255,255,0.16); font-size: 0.76rem; font-weight: 500; color: var(--muted); }
-    .cmp-table th.hl { color: #67e8f9; font-weight: 600; }
-    .cmp-table td { padding: 15px 16px 15px 0; border-bottom: 1px solid var(--border); }
-    .cmp-table td.topic { color: #e2e8f0; font-weight: 500; }
-    .cmp-table td.good { color: #fff; font-weight: 500; }
-    .cmp-table td.bad { color: var(--muted); padding-right: 0; }
+    .cmp-table th { padding: 16px 24px; border-bottom: 1px solid rgba(167,243,208,0.15); font-size: 0.76rem; font-weight: 500; color: rgba(153,246,228,0.7); }
+    .cmp-table th.hl { color: #6ee7b7; font-weight: 600; background: rgba(52,211,153,0.11); }
+    .cmp-table td { padding: 16px 24px; border-bottom: 1px solid rgba(167,243,208,0.1); }
+    .cmp-table tr:last-child td { border-bottom: 0; }
+    .cmp-table td.topic { color: rgba(236,253,245,0.9); font-weight: 500; }
+    .cmp-table td.good { color: #fff; font-weight: 500; background: rgba(52,211,153,0.06); }
+    .cmp-table td.bad { color: rgba(204,251,241,0.65); }
 
-    .faq-grid { display: grid; grid-template-columns: 0.78fr 1.4fr; gap: 56px; align-items: start; }
-    .faq-photo { margin-top: 26px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #080e1a; }
-    .faq-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-    .faq-list { border-top: 1px solid var(--border); }
-    .faq-item { border-bottom: 1px solid var(--border); }
-    .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 0.96rem; font-weight: 600; color: #fff; transition: color 160ms ease; }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:hover { color: #a5f3fc; }
-    .faq-item summary::after { content: '+'; font-size: 1.2rem; font-weight: 400; color: var(--muted); line-height: 1; transition: transform 180ms ease, color 180ms ease; flex-shrink: 0; }
-    .faq-item[open] summary::after { content: '–'; color: #67e8f9; }
-    .faq-item p { margin: 0 0 18px; padding-right: 28px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.62; }
-
-    /* Specs & Download */
-    .dl-grid { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 56px; align-items: start; }
-    dl { margin: 26px 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .spec-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-    .spec-row:last-child { border-bottom: 0; }
-    .spec-row dt { color: var(--muted); }
-    .spec-row dd { margin: 0; font-weight: 600; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
-    .dl-card { border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(135deg, rgba(12,22,38,0.9), rgba(9,16,28,0.9)); padding: 34px; }
-    .cmd-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #05080f; overflow-x: auto; }
-    .cmd-box code { font-size: 0.78rem; color: #67e8f9; white-space: nowrap; }
-    .fb-wrap { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border); }
+    /* Download banner + horizontal spec ledger — deep twilight indigo */
+    #download { position: relative; overflow-x: clip; border-top-color: rgba(165,180,252,0.16); background: linear-gradient(180deg, #0c0b1e 0%, #12102c 54%, #080816 100%); }
+    #download::before { content: ''; position: absolute; right: 8%; top: 48px; width: 580px; height: 420px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(129,140,248,0.14) 0%, transparent 70%); pointer-events: none; }
+    #download > .wrap { position: relative; z-index: 1; }
+    .dl-banner { border-radius: 24px; border: 1px solid rgba(165,180,252,0.26); background: linear-gradient(135deg, rgba(25,29,70,0.95), rgba(19,20,52,0.95) 55%, rgba(15,22,44,0.95)); box-shadow: 0 32px 90px -32px rgba(99,102,241,0.3); padding: 44px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 44px; align-items: start; }
+    .dl-banner .btn-cyan { background: #a5b4fc; color: #09091a; }
+    .dl-banner .btn-cyan:hover { background: #c7d2fe; }
+    .dl-right { border-left: 1px solid rgba(199,210,254,0.16); padding-left: 40px; display: flex; flex-direction: column; gap: 22px; }
+    .cmd-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(199,210,254,0.18); background: #070713; overflow-x: auto; }
+    .cmd-box code { font-size: 0.78rem; color: #c7d2fe; white-space: nowrap; }
+    #download .btn-bug:hover, #download .btn-bug.open { border-color: rgba(165,180,252,0.62); background: rgba(129,140,248,0.18); }
     #fb-form { display: none; margin-top: 16px; }
     #fb-form.open { display: block; }
-    input, textarea { width: 100%; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: #05080f; color: #fff; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; margin-bottom: 10px; }
+    input, textarea { width: 100%; border-radius: 8px; border: 1px solid rgba(199,210,254,0.2); background: #070713; color: #fff; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; margin-bottom: 10px; }
     .err { color: #fda4af; font-size: 0.78rem; margin: -4px 0 10px; display: none; }
-    #fb-ok { display: none; margin-top: 10px; font-size: 0.82rem; color: #a5f3fc; }
+    #fb-ok { display: none; margin-top: 10px; font-size: 0.82rem; color: #c7d2fe; }
+    .spec-strip-wrap { margin-top: 38px; }
+    .spec-strip-wrap p.spec-cap { margin: 0 0 14px; font-size: 0.78rem; color: rgba(199,210,254,0.72); }
+    .spec-ledger { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid rgba(199,210,254,0.16); border-bottom: 1px solid rgba(199,210,254,0.16); }
+    .spec-cell { padding: 20px 18px; border-right: 1px solid rgba(199,210,254,0.12); }
+    .spec-cell:first-child { padding-left: 0; }
+    .spec-cell:last-child { padding-right: 0; border-right: 0; }
+    .spec-cell dt { font-size: 0.75rem; color: rgba(199,210,254,0.68); }
+    .spec-cell dd { margin: 6px 0 0; font-size: 1rem; font-weight: 700; color: #eef2ff; font-variant-numeric: tabular-nums; }
 
-    footer { border-top: 1px solid var(--border-soft); padding: 28px 0; font-size: 0.8rem; color: var(--muted); }
+    /* Centered reading-measure FAQ — calm charcoal slate drafting paper */
+    #faq { position: relative; overflow-x: clip; border-top-color: rgba(203,213,225,0.12); background: linear-gradient(180deg, #0c1016 0%, #131922 56%, #090c11 100%); }
+    .faq-wrap { max-width: 760px; margin: 0 auto; }
+    .faq-head { text-align: center; }
+    .faq-photo { width: 170px; margin: 0 auto 24px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(203,213,225,0.16); background: #0b0f16; }
+    .faq-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .faq-list { margin-top: 38px; border-top: 1px solid rgba(203,213,225,0.15); }
+    .faq-item { border-bottom: 1px solid rgba(203,213,225,0.12); }
+    .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 0.96rem; font-weight: 600; color: #f1f5f9; transition: color 160ms ease; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: #ffffff; }
+    .faq-item summary::after { content: '+'; font-size: 1.2rem; font-weight: 400; color: var(--muted); line-height: 1; transition: transform 180ms ease, color 180ms ease; flex-shrink: 0; }
+    .faq-item[open] summary::after { content: '–'; color: #e2e8f0; }
+    .faq-item p { margin: 0 0 18px; padding-right: 28px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.62; }
+
+    footer { border-top: 1px solid var(--border-soft); background: #05070b; padding: 28px 0; font-size: 0.8rem; color: var(--muted); }
     .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .foot-brand { display: flex; align-items: center; gap: 10px; }
     .foot-brand img { width: 24px; height: 24px; border-radius: 5px; background: #000; object-fit: contain; padding: 2px; border: 1px solid var(--border); }
@@ -222,16 +286,23 @@
     .foot-links a { text-decoration: none; }
     .foot-links a:hover { color: #fff; text-decoration: underline; }
 
-    .why-grid > *, .dl-grid > *, .faq-grid > * { min-width: 0; }
+    .why-top > *, .dl-banner > *, .aud-row > * { min-width: 0; }
 
     @media (max-width: 900px) {
       nav { display: none; }
       .mob-btn { display: inline-flex; }
-      .why-grid, .dl-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
-      .aud-grid { grid-template-columns: 1fr; }
-      .aud-col { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--border); }
-      .aud-col:last-child { border-bottom: 0; }
-      .feat-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
+      .ed-grid { grid-template-columns: 1fr; }
+      .ed-card, .ed-card:last-child { padding: 36px 0; border-right: 0; border-bottom: 1px solid var(--border); }
+      .ed-card:last-child { border-bottom: 0; }
+      .why-top { grid-template-columns: 1fr; gap: 28px; }
+      .feat-grid { grid-template-columns: 1fr; gap: 28px; }
+      .aud-row { grid-template-columns: 1fr; gap: 20px; }
+      .aud-row.flip .aud-photo { order: 0; }
+      .aud-row.flip .aud-copy { order: 1; }
+      .dl-banner { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
+      .dl-right { border-left: 0; border-top: 1px solid rgba(255,255,255,0.1); padding-left: 0; padding-top: 24px; }
+      .spec-ledger { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .spec-cell { border-right: 0; border-bottom: 1px solid var(--border); padding: 16px 12px 16px 0; }
       .p-card-left { display: none; }
       .p-card-right { right: 12px; top: 40px; width: 208px; }
     }
@@ -244,6 +315,7 @@
       .hdr-dl { height: 38px; padding: 0 12px; font-size: 0.78rem; }
       section { padding: 56px 0; }
       .hero { padding: 44px 0 56px; }
+      .ed-logo { width: 176px; height: 176px; border-radius: 22px; }
       .injan-badge { width: 72px; height: 72px; border-radius: 20px; margin-bottom: 22px; }
       .injan-badge img { width: 58px; height: 58px; }
       h1 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
@@ -314,22 +386,24 @@
     <div class="wrap nav-row">
       <a href="#top" class="brand display">
         <img src="./images/polariz-mark-white.png" alt="" aria-hidden="true" />
-        <span>POLARIZ OS</span>
+        <span>Polariz OS</span>
       </a>
       <nav aria-label="Primary navigation">
+        <a href="#editions">Editions</a>
         <a href="#preview">Preview</a>
         <a href="#features">Why Polariz</a>
         <a href="#compare">Compare</a>
         <a href="#download">Download</a>
       </nav>
       <div class="hdr-right">
-        <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan hdr-dl">Download ISO</a>
+        <a href="https://github.com/INJAN-STUDIO/POLARIZ-LITE/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan hdr-dl">Download ISO</a>
         <button type="button" class="mob-btn" id="mob-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileNav()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
     <div class="mob-nav" id="mob-nav" aria-label="Mobile navigation">
+      <a href="#editions" onclick="closeMobileNav()">Editions</a>
       <a href="#preview" onclick="closeMobileNav()">Preview</a>
       <a href="#features" onclick="closeMobileNav()">Why Polariz</a>
       <a href="#compare" onclick="closeMobileNav()">Compare</a>
@@ -345,14 +419,14 @@
           <img src="./images/injan-logo.png" alt="INJAN" />
         </div>
         <h1 class="display hero-in" style="--in-delay:60ms">Built to stay fast when <span class="grad">power and data don&apos;t.</span></h1>
-        <p class="hero-sub hero-in" style="--in-delay:120ms">A free, open-source Linux desktop by INJAN made for sudden blackouts, older laptops, and limited Wi-Fi.</p>
+        <p class="hero-sub hero-in" style="--in-delay:120ms">A free, open-source Linux desktop family by INJAN. Start today with <strong style="color:#fff">Polariz-Lite</strong> for low-end PCs, with <strong style="color:#fff">Polariz Boreal</strong> coming soon.</p>
         <div class="hero-actions hero-in" style="--in-delay:170ms">
-          <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
+          <a href="https://github.com/INJAN-STUDIO/POLARIZ-LITE/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
           <a href="#preview" class="btn btn-outline">Try live preview &darr;</a>
         </div>
         <div class="hero-in" style="--in-delay:220ms">
           <div class="hero-frame" id="hero-frame">
-            <img id="hero-img" src="./images/polariz-hero.jpg" alt="Laptop running POLARIZ OS desktop" />
+            <img id="hero-img" src="./images/polariz-hero.jpg" alt="Laptop running Polariz-Lite desktop" />
           </div>
         </div>
         <div class="proof-strip" data-reveal>
@@ -363,11 +437,71 @@
       </div>
     </section>
 
+    <section id="editions">
+      <div class="wrap">
+        <div class="ed-head" data-reveal>
+          <h2 class="display">One family, two editions.</h2>
+          <p style="margin-top:12px;color:var(--muted);font-size:0.95rem">Both editions share the same resilient Polariz OS foundation by INJAN, tuned for different hardware tiers.</p>
+        </div>
+        <div class="ed-grid">
+          <div class="ed-card lite" data-reveal style="--rv-delay:0ms">
+            <div>
+              <div class="ed-logo-wrap">
+                <div class="ed-halo cyan" aria-hidden="true"></div>
+                <div class="ed-logo cyan">
+                  <img src="./images/polariz-lite-logo.png" alt="Polariz-Lite logo" />
+                </div>
+              </div>
+              <div class="ed-intro">
+                <h3 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Polariz-Lite</h3>
+                <p class="ed-meta hl">Available now &middot; Low-end PCs</p>
+                <p class="ed-desc">Built for older laptops, students, and shared labs dealing with sudden power cuts, tight storage, or metered Wi-Fi. Lighter animations and early memory protection keep everyday work smooth without upgrading hardware.</p>
+              </div>
+              <dl class="ed-specs">
+                <div class="ed-spec"><dt>Best for</dt><dd>4–8 GB RAM &middot; HDD or SSD</dd></div>
+                <div class="ed-spec"><dt>Fresh install</dt><dd>12–15 GB (32 GB min)</dd></div>
+                <div class="ed-spec"><dt>Idle memory</dt><dd>~1.3 GB RAM</dd></div>
+                <div class="ed-spec"><dt>Desktop feel</dt><dd>Fast, lightweight glass</dd></div>
+                <div class="ed-spec"><dt>Power &amp; data</dt><dd>5s flush &middot; Wi-Fi sharing</dd></div>
+              </dl>
+            </div>
+            <div class="ed-foot">
+              <a href="https://github.com/INJAN-STUDIO/POLARIZ-LITE/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan">Download ISO &nearr;</a>
+              <a href="#preview" style="color:rgba(207,250,254,0.88);font-weight:500;text-decoration:none">Preview Polariz-Lite</a>
+            </div>
+          </div>
+          <div class="ed-card boreal" data-reveal style="--rv-delay:70ms">
+            <div>
+              <div class="ed-logo-wrap">
+                <div class="ed-halo violet" aria-hidden="true"></div>
+                <div class="ed-logo">
+                  <img src="./images/polariz-logo.png" alt="Polariz Boreal default Polariz OS logo" />
+                </div>
+              </div>
+              <div class="ed-intro">
+                <h3 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Polariz Boreal</h3>
+                <p class="ed-meta">Coming soon &middot; Mid-to-high-end PCs</p>
+                <p class="ed-desc">The upcoming flagship edition in the Polariz OS family for newer laptops and workstations. Carries the original open-ridge Polariz OS emblem with room for richer visuals, higher resolutions, and heavier creative workflows.</p>
+              </div>
+              <dl class="ed-specs">
+                <div class="ed-spec"><dt>Best for</dt><dd>8–16+ GB RAM &middot; NVMe / SSD</dd></div>
+                <div class="ed-spec"><dt>Target hardware</dt><dd>Modern multi-core PCs</dd></div>
+                <div class="ed-spec"><dt>Focus</dt><dd>Full desktop &amp; creative power</dd></div>
+                <div class="ed-spec"><dt>Desktop feel</dt><dd>Full glass &amp; smooth motion</dd></div>
+                <div class="ed-spec"><dt>Shared core</dt><dd>Atomic updates &middot; No ads</dd></div>
+              </dl>
+            </div>
+            <div class="ed-foot">In planning &middot; Same free, open-source Polariz OS foundation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="preview">
       <div class="wrap">
         <div class="prev-head" data-reveal>
           <div>
-            <h2 class="display">See it before you install.</h2>
+            <h2 class="display">See Polariz-Lite before you install.</h2>
             <p style="margin:6px 0 0;font-size:0.9rem;color:var(--muted)">Click through the desktop, update window, first-run setup, and boot screen.</p>
           </div>
           <div class="tabs" role="tablist" aria-label="Preview switcher">
@@ -398,14 +532,14 @@
             <div class="view-panel active" id="panel-desktop">
               <div class="p-topbar glass">
                 <div style="display:flex;align-items:center;gap:7px;font-weight:600">
-                  <span class="p-dot">P</span><span>POLARIZ OS</span>
+                  <span class="p-dot">P</span><span>Polariz-Lite</span>
                 </div>
                 <span class="mono subtle">14:35</span>
                 <span class="mono subtle">Wi-Fi &middot; 74%</span>
               </div>
 
               <div class="p-card-left glass">
-                <div style="font-weight:700;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.14)">POLARIZ OS</div>
+                <div style="font-weight:700;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.14)">Polariz-Lite</div>
                 <div class="p-row"><span class="subtle">Flush</span><span class="mono">5s</span></div>
                 <div class="p-row"><span class="subtle">AutoSave</span><span class="mono">1 min</span></div>
                 <div class="p-row"><span class="subtle">Shutdown</span><span class="mono">10% batt</span></div>
@@ -435,7 +569,7 @@
               <div class="lock-ui">
                 <div>
                   <div class="mono" style="font-size:clamp(2rem,4vw,3.1rem);font-weight:600;text-shadow:0 4px 18px rgba(0,0,0,0.7)">14:35</div>
-                  <div style="font-size:0.8rem;color:#cfe6ff">Friday &middot; POLARIZ OS</div>
+                  <div style="font-size:0.8rem;color:#cfe6ff">Friday &middot; Polariz-Lite</div>
                 </div>
                 <div class="lock-card">
                   <div style="width:32px;height:32px;border-radius:999px;background:#146482;border:1px solid rgba(110,235,255,0.4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">P</div>
@@ -450,16 +584,16 @@
                 <div class="upd-win">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                     <div style="display:flex;align-items:center;gap:10px">
-                      <img src="./images/polariz-logo.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:contain" />
-                      <div><strong style="font-size:13px;display:block;line-height:1.1">Software Update</strong><span style="font-size:10px;color:#94a3b8">POLARIZ OS &middot; Zero-terminal</span></div>
+                      <img src="./images/polariz-lite-logo.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:contain" />
+                      <div><strong style="font-size:13px;display:block;line-height:1.1">Software Update</strong><span style="font-size:10px;color:#94a3b8;display:inline-flex;align-items:baseline;gap:4px"><span class="ed-polariz">Polariz</span><span class="ed-lite"><span class="ed-dash">-</span>Lite</span> &middot; Zero-terminal</span></div>
                     </div>
                     <button type="button" onclick="toggleHotspot()" id="hs-btn" style="border:1px solid rgba(251,191,36,0.4);background:rgba(245,158,11,0.14);color:#fde68a;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:600;cursor:pointer">Hotspot warning: On</button>
                   </div>
                   <div class="upd-inner">
                     <span class="upd-accent" style="font-size:9px;font-weight:700;letter-spacing:0.08em">UPDATES AVAILABLE</span>
-                    <div style="font-weight:700;font-size:13px;margin-top:4px">POLARIZ OS and 3 apps ready</div>
+                    <div style="font-weight:700;font-size:13px;margin-top:4px">Polariz-Lite and 3 apps ready</div>
                     <div class="hotspot-box" id="hs-warn">You&apos;re on a metered mobile hotspot — waiting for Wi-Fi saves data.</div>
-                    <div id="lan-box" style="display:none;margin-top:10px;border-radius:8px;border:1px solid rgba(34,211,238,0.35);background:rgba(6,182,212,0.12);padding:8px 10px;font-size:11px;color:#cffafe">1 nearby POLARIZ OS PC found on Wi-Fi — app updates pull locally.</div>
+                    <div id="lan-box" style="display:none;margin-top:10px;border-radius:8px;border:1px solid rgba(34,211,238,0.35);background:rgba(6,182,212,0.12);padding:8px 10px;font-size:11px;color:#cffafe">1 nearby Polariz-Lite PC found on Wi-Fi — app updates pull locally.</div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px">
                       <span style="font-size:11px;color:#94a3b8">Apps 64.2 MB</span>
                       <button type="button" class="upd-btn" onclick="this.textContent='Up to date'">Download &amp; Install</button>
@@ -473,8 +607,10 @@
             <div class="view-panel" id="panel-welcome">
               <div class="wel-wrap">
                 <div class="wel-win">
-                  <img src="./images/polariz-logo.png" alt="" style="width:46px;height:46px;border-radius:12px;object-fit:contain;margin-bottom:10px" />
-                  <h3 class="display" style="margin:0;font-size:1.3rem">Welcome to POLARIZ OS</h3>
+                  <div style="width:76px;height:76px;margin:0 auto 12px;border-radius:16px;background:#000;border:1px solid rgba(255,255,255,0.16);padding:5px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+                    <img src="./images/polariz-lite-logo.png" alt="Polariz-Lite" style="width:100%;height:100%;object-fit:contain;display:block" />
+                  </div>
+                  <h3 class="display" style="margin:0;font-size:1.25rem">Welcome to Polariz-Lite</h3>
                   <p style="font-size:12px;color:#cbd5e1;margin:8px 0 16px">Choose your default wallpaper. No cloud account or telemetry required.</p>
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
                     <button type="button" onclick="setWallpaper('bears')" style="border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);color:#fff;border-radius:10px;padding:6px;cursor:pointer;font-size:11px"><img src="./images/polariz-bears.png" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:4px;display:block" />Polariz Bears</button>
@@ -487,8 +623,12 @@
             <!-- BOOT VIEW -->
             <div class="view-panel" id="panel-boot">
               <div class="boot-wrap">
-                <img src="./images/polariz-mark-white.png" alt="POLARIZ OS" />
-                <div class="boot-bar"><i></i></div>
+                <canvas id="aurora-boot-canvas" width="1280" height="800"></canvas>
+                <div class="boot-ctrls">
+                  <button type="button" class="primary" onclick="auroraPlaySound()">Play with sound</button>
+                  <button type="button" id="aurora-pause-btn" onclick="auroraTogglePause()">Pause</button>
+                  <button type="button" onclick="auroraMute()">Mute</button>
+                </div>
               </div>
             </div>
           </div>
@@ -507,21 +647,21 @@
     </section>
 
     <section id="features">
-      <div class="wrap why-grid">
-        <div>
+      <div class="wrap">
+        <div class="why-top">
           <div data-reveal>
             <h2 class="display">Everything you need, nothing in the way.</h2>
-            <p style="margin-top:14px;color:var(--muted);font-size:0.95rem;max-width:40ch">Built by INJAN for everyday laptops where reliability matters more than fancy menus.</p>
+            <p style="margin-top:14px;color:var(--muted);font-size:0.95rem;max-width:42ch">Built by INJAN for everyday laptops where reliability matters more than fancy menus.</p>
           </div>
-          <div class="why-photo" data-reveal="scale" style="--rv-delay:90ms">
+          <div class="why-photo" data-reveal="scale" style="--rv-delay:80ms">
             <img data-reveal-img loading="lazy" src="./images/polariz-blackout.jpg" alt="Desktop PC staying calmly on beside a warm desk lamp on a wooden table during a rainy night power outage" />
           </div>
         </div>
-        <div class="feat-list">
-          <div class="feat-row" data-reveal style="--rv-delay:0ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">01</span><h3 class="display">Survives sudden blackouts</h3><p>Files flush every 5 seconds and sync immediately if power drops. Updates swap cleanly, so a power cut never leaves a broken PC.</p></div>
-          <div class="feat-row" data-reveal style="--rv-delay:65ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">02</span><h3 class="display">Updates without the terminal</h3><p>System and app updates live in one quiet window, warn you on mobile hotspots, and let you remind yourself tomorrow. Every release is tested before it ships.</p></div>
-          <div class="feat-row" data-reveal style="--rv-delay:130ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">03</span><h3 class="display">Share updates on local Wi-Fi</h3><p>Download app updates once and pass verified copies to nearby Polariz laptops on your private Wi-Fi — saving mobile data across every machine.</p></div>
-          <div class="feat-row" data-reveal style="--rv-delay:195ms"><span class="mono" style="font-size:0.75rem;color:#67e8f9">04</span><h3 class="display">Light on older hardware</h3><p>Clean frosted glass panels, a centered dock with hover previews, and smooth everyday speed even on laptops with 4 to 8 GB of RAM.</p></div>
+        <div class="feat-grid">
+          <div class="feat-item" data-reveal style="--rv-delay:0ms"><div class="feat-num display">01</div><h3 class="display">Survives sudden blackouts</h3><p>Files flush every 5 seconds and sync immediately if power drops. Updates swap cleanly, so a power cut never leaves a broken PC.</p></div>
+          <div class="feat-item" data-reveal style="--rv-delay:60ms"><div class="feat-num display">02</div><h3 class="display">Updates without the terminal</h3><p>System and app updates live in one quiet window, warn you on mobile hotspots, and let you remind yourself tomorrow. Every release is tested before it ships.</p></div>
+          <div class="feat-item" data-reveal style="--rv-delay:120ms"><div class="feat-num display">03</div><h3 class="display">Share updates on local Wi-Fi</h3><p>Download app updates once and pass verified copies to nearby Polariz laptops on your private Wi-Fi — saving mobile data across every machine.</p></div>
+          <div class="feat-item" data-reveal style="--rv-delay:180ms"><div class="feat-num display">04</div><h3 class="display">Light on older hardware</h3><p>Clean frosted glass panels, a centered dock with hover previews, and smooth everyday speed even on laptops with 4 to 8 GB of RAM.</p></div>
         </div>
       </div>
     </section>
@@ -533,105 +673,120 @@
           <p style="margin-top:12px;color:var(--muted);font-size:0.95rem">Completely free to use and share — designed around the everyday friction most operating systems ignore.</p>
         </div>
 
-        <div class="aud-grid">
-          <div class="aud-col" data-reveal style="--rv-delay:0ms">
+        <div class="aud-list">
+          <div class="aud-row" data-reveal style="--rv-delay:0ms">
             <div class="aud-photo"><img data-reveal-img loading="lazy" src="./images/polariz-campus.jpg" alt="Quiet library oak desk with a charcoal linen notebook, matte black pen, headphones, and insulated tumbler at dusk" /></div>
-            <h3 class="display">Students &amp; campus laptops</h3>
-            <p>Write essays, open slides, and switch classes without surprise forced restarts or losing unsaved drafts when the battery drops.</p>
+            <div class="aud-copy">
+              <span class="mono idx">01</span>
+              <h3 class="display">Students &amp; campus laptops</h3>
+              <p>Write essays, open slides, and switch classes without surprise forced restarts or losing unsaved drafts when the battery drops.</p>
+            </div>
           </div>
-          <div class="aud-col" data-reveal style="--rv-delay:65ms">
+          <div class="aud-row flip" data-reveal style="--rv-delay:50ms">
             <div class="aud-photo"><img data-reveal-img loading="lazy" src="./images/polariz-team.jpg" alt="Three young Black teammates smiling lightly while collaborating around a laptop with a young man on the right side" /></div>
-            <h3 class="display">Small teams &amp; shared labs</h3>
-            <p>Download app updates once and pass verified copies over local Wi-Fi so multiple laptops stay current without draining mobile data.</p>
+            <div class="aud-copy">
+              <span class="mono idx">02</span>
+              <h3 class="display">Small teams &amp; shared labs</h3>
+              <p>Download app updates once and pass verified copies over local Wi-Fi so multiple laptops stay current without draining mobile data.</p>
+            </div>
           </div>
-          <div class="aud-col" data-reveal style="--rv-delay:130ms">
+          <div class="aud-row" data-reveal style="--rv-delay:100ms">
             <div class="aud-photo"><img data-reveal-img loading="lazy" src="./images/polariz-old-pc.jpg" alt="Hand-inked cross-hatched illustration of a classic desktop computer, keyboard, and mouse on dark slate drafting paper" /></div>
-            <h3 class="display">Older everyday PCs</h3>
-            <p>Give 4 to 8 GB laptops a clean, fast second life instead of replacing working hardware just to keep up with heavier systems.</p>
+            <div class="aud-copy">
+              <span class="mono idx">03</span>
+              <h3 class="display">Older everyday PCs</h3>
+              <p>Give 4 to 8 GB laptops a clean, fast second life instead of replacing working hardware just to keep up with heavier systems.</p>
+            </div>
           </div>
         </div>
 
-        <div class="cmp-scroll" data-reveal style="--rv-delay:90ms">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th scope="col">Everyday moment</th>
-                <th scope="col" class="hl">POLARIZ OS</th>
-                <th scope="col">Typical desktop</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="topic">Sudden power cuts</td><td class="good">Atomic swap &amp; fast disk flush</td><td class="bad">Broken updates or lost open work</td></tr>
-              <tr><td class="topic">Metered Wi-Fi &amp; hotspots</td><td class="good">Warns first &amp; shares locally</td><td class="bad">Background downloads burn data</td></tr>
-              <tr><td class="topic">Everyday updates</td><td class="good">One quiet window, no terminal</td><td class="bad">Forced reboots or command fixes</td></tr>
-              <tr><td class="topic">Price &amp; privacy</td><td class="good">Free forever &middot; No account or ads</td><td class="bad">Paid tiers, logins, or tracking</td></tr>
-            </tbody>
-          </table>
+        <div class="cmp-sheet" data-reveal style="--rv-delay:90ms">
+          <div class="cmp-scroll">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Everyday moment</th>
+                  <th scope="col" class="hl">Polariz-Lite</th>
+                  <th scope="col">Typical desktop</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="topic">Sudden power cuts</td><td class="good">Atomic swap &amp; fast disk flush</td><td class="bad">Broken updates or lost open work</td></tr>
+                <tr><td class="topic">Metered Wi-Fi &amp; hotspots</td><td class="good">Warns first &amp; shares locally</td><td class="bad">Background downloads burn data</td></tr>
+                <tr><td class="topic">Everyday updates</td><td class="good">One quiet window, no terminal</td><td class="bad">Forced reboots or command fixes</td></tr>
+                <tr><td class="topic">Price &amp; privacy</td><td class="good">Free forever &middot; No account or ads</td><td class="bad">Paid tiers, logins, or tracking</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="download">
-      <div class="wrap dl-grid">
-        <div>
-          <div data-reveal>
-            <h2 class="display">System requirements</h2>
-            <p style="margin:6px 0 0;font-size:0.9rem;color:var(--muted)">Real measured size and memory usage — no surprises.</p>
+      <div class="wrap">
+        <div class="dl-banner" data-reveal="scale">
+          <div>
+            <h2 class="display" style="font-size:clamp(1.9rem,3.5vw,2.7rem)">Get Polariz-Lite</h2>
+            <p style="margin:12px 0 26px;font-size:0.95rem;color:#cbd5e1;max-width:44ch">Download the installer ISO from GitHub Releases and write it to any 8 GB USB drive. Free to install and share on as many laptops as you like.</p>
+            <a href="https://github.com/INJAN-STUDIO/POLARIZ-LITE/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
           </div>
-          <dl>
-            <div class="spec-row" data-reveal style="--rv-delay:0ms"><dt>Installer download</dt><dd>~5.8 GB ISO</dd></div>
-            <div class="spec-row" data-reveal style="--rv-delay:45ms"><dt>Fresh install size</dt><dd>12–15 GB</dd></div>
-            <div class="spec-row" data-reveal style="--rv-delay:90ms"><dt>Recommended storage</dt><dd>64 GB+ (32 GB min)</dd></div>
-            <div class="spec-row" data-reveal style="--rv-delay:135ms"><dt>Memory (RAM)</dt><dd>4 GB min &middot; ~1.3 GB idle</dd></div>
-            <div class="spec-row" data-reveal style="--rv-delay:180ms"><dt>Price &amp; license</dt><dd>Free forever &middot; Open source</dd></div>
-          </dl>
-        </div>
 
-        <div class="dl-card" data-reveal="scale" style="--rv-delay:80ms">
-          <h2 class="display" style="font-size:1.85rem">Get POLARIZ OS</h2>
-          <p style="margin:10px 0 24px;font-size:0.9rem;color:#cbd5e1;max-width:46ch">Download the installer ISO from GitHub Releases and write it to any 8 GB USB drive.</p>
-          <a href="https://github.com/INJAN-STUDIO/POLARIZ-OS/actions/workflows/iso.yml" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download ISO &nearr;</a>
-
-          <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--border)">
-            <div style="font-size:0.78rem;color:var(--muted)">Already on Fedora Kinoite or a bootc desktop?</div>
-            <div class="cmd-box">
-              <code class="mono" id="rebase-cmd">sudo bootc switch ghcr.io/injan-studio/polariz-os:gts</code>
-              <button type="button" onclick="copyCmd(this)" style="border:0;background:transparent;color:#cbd5e1;font-size:0.75rem;font-weight:600;cursor:pointer;white-space:nowrap">Copy</button>
+          <div class="dl-right">
+            <div>
+              <div style="font-size:0.78rem;color:var(--muted)">Already on Fedora Kinoite or a bootc desktop?</div>
+              <div class="cmd-box">
+                <code class="mono" id="rebase-cmd">sudo bootc switch ghcr.io/injan-studio/polariz-lite:gts</code>
+                <button type="button" onclick="copyCmd(this)" style="border:0;background:transparent;color:#cbd5e1;font-size:0.75rem;font-weight:600;cursor:pointer;white-space:nowrap">Copy</button>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-bug" id="fb-toggle" onclick="toggleFeedback()">Report a bug or laptop model</button>
+              <form id="fb-form" onsubmit="return submitFeedback(event)" novalidate>
+                <input id="fb-email" type="email" placeholder="Your email" aria-label="Your email" />
+                <div class="err" id="err-email">Please enter a valid email address.</div>
+                <textarea id="fb-msg" rows="2" placeholder="Laptop model, issue, or idea" aria-label="Message"></textarea>
+                <div class="err" id="err-msg">Please add a short note describing your feedback or laptop model.</div>
+                <button type="submit" class="btn btn-sm" style="background:#fff;color:#05080f">Prepare GitHub issue</button>
+                <div id="fb-ok"></div>
+              </form>
             </div>
           </div>
+        </div>
 
-          <div class="fb-wrap">
-            <button type="button" class="btn btn-bug" id="fb-toggle" onclick="toggleFeedback()">Report a bug or laptop model</button>
-            <form id="fb-form" onsubmit="return submitFeedback(event)" novalidate>
-              <input id="fb-email" type="email" placeholder="Your email" aria-label="Your email" />
-              <div class="err" id="err-email">Please enter a valid email address.</div>
-              <textarea id="fb-msg" rows="2" placeholder="Laptop model, issue, or idea" aria-label="Message"></textarea>
-              <div class="err" id="err-msg">Please add a short note describing your feedback or laptop model.</div>
-              <button type="submit" class="btn btn-sm" style="background:#fff;color:#05080f">Prepare GitHub issue</button>
-              <div id="fb-ok"></div>
-            </form>
-          </div>
+        <div class="spec-strip-wrap" data-reveal>
+          <p class="spec-cap">System requirements for Polariz-Lite — real measured size and memory usage.</p>
+          <dl class="spec-ledger">
+            <div class="spec-cell"><dt>Installer download</dt><dd class="display">~5.8 GB ISO</dd></div>
+            <div class="spec-cell"><dt>Fresh install size</dt><dd class="display">12–15 GB</dd></div>
+            <div class="spec-cell"><dt>Recommended storage</dt><dd class="display">64 GB+ (32 GB min)</dd></div>
+            <div class="spec-cell"><dt>Memory (RAM)</dt><dd class="display">4 GB min &middot; ~1.3 GB idle</dd></div>
+            <div class="spec-cell"><dt>Price &amp; license</dt><dd class="display">Free forever &middot; Open source</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
     <section id="faq">
-      <div class="wrap faq-grid">
-        <div data-reveal>
-          <h2 class="display">Common questions</h2>
-          <p style="margin-top:10px;color:var(--muted);font-size:0.9rem">Straight answers before you download — no fine print.</p>
-          <div class="faq-photo" data-reveal="scale" style="--rv-delay:90ms">
+      <div class="wrap faq-wrap">
+        <div class="faq-head" data-reveal>
+          <div class="faq-photo">
             <img data-reveal-img loading="lazy" src="./images/polariz-faq-art.jpg" alt="Understated hand-inked cross-hatched question mark illustration on dark drafting paper" />
           </div>
+          <h2 class="display">Common questions</h2>
+          <p style="margin-top:10px;color:var(--muted);font-size:0.9rem">Straight answers before you download — no fine print.</p>
         </div>
         <div class="faq-list">
           <details class="faq-item" open data-reveal style="--rv-delay:0ms">
-            <summary>Is POLARIZ OS really free?</summary>
-            <p>Yes. You can download, install, and share POLARIZ OS on as many laptops as you like with no trials, license keys, or hidden fees.</p>
+            <summary>What&apos;s the difference between Polariz-Lite and Polariz Boreal?</summary>
+            <p>Both belong to the Polariz OS family by INJAN. Polariz-Lite (available now) is tuned for low-end PCs with 4–8 GB RAM, outages, and limited Wi-Fi, while Polariz Boreal is our upcoming edition for mid-to-high-end PCs.</p>
+          </details>
+          <details class="faq-item" data-reveal style="--rv-delay:40ms">
+            <summary>Is Polariz OS really free?</summary>
+            <p>Yes. You can download, install, and share Polariz OS on as many laptops as you like with no trials, license keys, or hidden fees.</p>
           </details>
           <details class="faq-item" data-reveal style="--rv-delay:40ms">
             <summary>Can I try it before changing my current system?</summary>
-            <p>Yes. Write the ISO to any 8 GB USB drive to boot and explore POLARIZ OS first, then install only when you are ready.</p>
+            <p>Yes. Write the ISO to any 8 GB USB drive to boot and explore Polariz-Lite first, then install only when you are ready.</p>
           </details>
           <details class="faq-item" data-reveal style="--rv-delay:80ms">
             <summary>Do I need to know Linux terminal commands?</summary>
@@ -643,7 +798,7 @@
           </details>
           <details class="faq-item" data-reveal style="--rv-delay:160ms">
             <summary>Does it require an online account or send tracking data?</summary>
-            <p>No. There is no forced cloud login during setup or daily use, and POLARIZ OS includes no ads or background telemetry.</p>
+            <p>No. There is no forced cloud login during setup or daily use, and Polariz-Lite includes no ads or background telemetry.</p>
           </details>
         </div>
       </div>
@@ -654,7 +809,7 @@
     <div class="wrap foot-row">
       <div class="foot-brand">
         <img src="./images/injan-logo.png" alt="INJAN" />
-        <span>POLARIZ OS by INJAN &middot; Free &amp; open-source Fedora Kinoite derivative</span>
+        <span>Polariz OS by INJAN &middot; Polariz-Lite &amp; Polariz Boreal &middot; Free &amp; open-source Fedora Kinoite family</span>
       </div>
       <div class="foot-links">
         <a href="#faq">FAQ</a>
@@ -733,6 +888,219 @@
       setTab('desktop', document.querySelector('.tabs button[data-tab="desktop"]'));
     }
 
+    // Polariz-Lite Aurora boot splash canvas & synthesized Web Audio SFX
+    (function initAuroraBoot(){
+      var cv = document.getElementById('aurora-boot-canvas');
+      if (!cv) return;
+      var x = cv.getContext('2d');
+      var W = 1280, H = 800, t = 0, clock = 0, last = null, run = true;
+      var ac = null, bus = null, master = null;
+      var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+      var ph = function(a, b){ return cl((t - a) / (b - a)); };
+      function stopAudio(){ if (master){ try { master.disconnect(); } catch(e){} master = null; } }
+      function env(at, att, dur, vol){
+        var g = ac.createGain(), s = ac.currentTime + at;
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(vol, s + att);
+        g.gain.setValueAtTime(vol, s + Math.max(att, dur * 0.55));
+        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+        return g;
+      }
+      function osc(type, f, at, dur, dest, detune){
+        var o = ac.createOscillator();
+        o.type = type; o.frequency.value = f; o.detune.value = detune || 0;
+        o.connect(dest); o.start(ac.currentTime + at); o.stop(ac.currentTime + at + dur + 0.1);
+        return o;
+      }
+      function choir(f, at, dur){
+        var g = env(at, 2, dur, 0.05);
+        [[750,5,1],[1150,7,0.6],[2800,9,0.25]].forEach(function(p){
+          var b = ac.createBiquadFilter(), k = ac.createGain();
+          b.type = 'bandpass'; b.frequency.value = p[0]; b.Q.value = p[1]; k.gain.value = p[2] * 1.8;
+          g.connect(b); b.connect(k); k.connect(bus);
+        });
+        [-9,0,8].forEach(function(d){
+          var o = osc('sawtooth', f, at, dur, g, d), l = ac.createOscillator(), lg = ac.createGain();
+          l.frequency.value = 4.6 + d * 0.04; lg.gain.value = f * 0.005;
+          l.connect(lg); lg.connect(o.frequency); l.start(ac.currentTime + at); l.stop(ac.currentTime + at + dur);
+        });
+      }
+      function bell(f, at, vol, dur){
+        [[1,1],[2.01,0.3],[3.02,0.1]].forEach(function(p){
+          var g = ac.createGain(), s = ac.currentTime + at;
+          g.gain.setValueAtTime(0.0001, s);
+          g.gain.linearRampToValueAtTime(vol * p[1], s + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, s + dur / p[0]);
+          g.connect(bus); osc('sine', f * p[0], at, dur, g);
+        });
+      }
+      function playSound(){
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.resume) ac.resume();
+        stopAudio();
+        master = ac.createDynamicsCompressor(); master.connect(ac.destination);
+        bus = ac.createGain(); bus.gain.value = 0.7; bus.connect(master);
+        var n = ac.sampleRate * 4, buf = ac.createBuffer(2, n, ac.sampleRate);
+        for (var ch = 0; ch < 2; ch++){
+          var d = buf.getChannelData(ch);
+          for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+        }
+        var rv = ac.createConvolver(), wet = ac.createGain();
+        rv.buffer = buf; wet.gain.value = 0.55; bus.connect(rv); rv.connect(wet); wet.connect(master);
+        var low = env(0.2, 2.5, 11, 0.12); low.connect(bus); osc('sine', 73.4, 0.2, 11, low);
+        [293.7,440].forEach(function(f){ choir(f, 0.8, 7); });
+        [370,554.4,659.3].forEach(function(f){ choir(f, 3, 8.5); });
+        choir(880, 6.5, 5.5);
+        [587.3,659.3,740,880,987.8,1174.7,1318.5,1480,1760].forEach(function(f,i){ bell(f, 1.8 + i * 0.2, 0.06, 2.5); });
+        [1174.7,1480,1760,2217,2349].forEach(function(f,i){ bell(f, 7 + i * 0.18, 0.08, 4); });
+      }
+      window.auroraPlaySound = function(){
+        t = 0; run = true;
+        var pb = document.getElementById('aurora-pause-btn');
+        if (pb) pb.textContent = 'Pause';
+        playSound();
+      };
+      window.auroraTogglePause = function(){
+        run = !run;
+        var pb = document.getElementById('aurora-pause-btn');
+        if (pb) pb.textContent = run ? 'Pause' : 'Play';
+        if (ac) { if (run) ac.resume(); else ac.suspend(); }
+      };
+      window.auroraMute = stopAudio;
+
+      function ray(col){
+        var s = document.createElement('canvas'); s.width = 64; s.height = 256;
+        var y = s.getContext('2d');
+        for (var i = 0; i < 64; i++){
+          var e = Math.pow(Math.sin(Math.PI * (i + 0.5) / 64), 2.2), g = y.createLinearGradient(0, 0, 0, 256);
+          g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(0.5, 'rgba(' + col + ',' + (0.35 * e) + ')');
+          g.addColorStop(0.86, 'rgba(' + col + ',' + e + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+          y.fillStyle = g; y.fillRect(i, 0, 1, 256);
+        }
+        return s;
+      }
+      var pink = ray('255,40,170'), cyan = ray('40,240,240'), violet = ray('130,60,240');
+      var ridge = [[105,596],[165,543],[256,446],[330,512],[517,289],[702,505],[778,439],[859,543],[919,596]];
+      var body = '105,596 165,543 256,446 330,512 517,289 702,505 778,439 859,543 919,596 512,840';
+      function ry(X){
+        for (var i = 1; i < ridge.length; i++){
+          var a = ridge[i - 1], b = ridge[i];
+          if (X <= b[0]) return a[1] + (b[1] - a[1]) * (X - a[0]) / (b[0] - a[0]);
+        }
+        return 596;
+      }
+      var rays = [];
+      for (var X = 135; X <= 890; X += 11){
+        var main = Math.max(0, 1 - Math.abs(X - 517) / 220), side = Math.max(0, 1 - Math.min(Math.abs(X - 256), Math.abs(X - 778)) / 150);
+        rays.push({ X: X, Y: ry(X) + 34, img: main > 0.15 ? pink : side > 0.3 ? cyan : violet, h: 140 + main * 150 + side * 100 });
+      }
+      var stars = Array.from({ length: 160 }, function(_, i){
+        function r(n){ var v = Math.sin(i * n) * 43758.5453; return v - Math.floor(v); }
+        return [r(12.9) * W, 18 + r(78.2) * 520, r(37.7) < 0.08 ? 2.4 : 0.9 + r(4.1) * 1.1, r(9.3) * 6.283];
+      });
+      var liteLogo = new Image(); liteLogo.src = './images/polariz-lite-logo.png';
+      var S = 0.56, OX = (W - 1024 * S) / 2, OY = -28;
+      function base(){ x.setTransform(S, 0, 0, S, OX, OY); }
+      function trace(str){
+        var pts = str.split(' ').map(function(q){ return q.split(',').map(Number); });
+        x.beginPath(); pts.forEach(function(p, i){ if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.closePath();
+      }
+      function poly(str, f){ trace(str); x.fillStyle = f; x.fill(); }
+      function aurora(al, grow){
+        if (al <= 0 || grow <= 0) return;
+        x.save(); x.globalCompositeOperation = 'lighter';
+        rays.forEach(function(r){
+          var w = Math.sin(r.X * 0.017 - clock * 1.5), w2 = Math.sin(r.X * 0.041 + clock * 2.1);
+          var h = r.h * grow * (1 + 0.18 * w + 0.08 * w2), skew = -(0.2 * Math.sin(r.X * 0.012 - clock * 1.2) + (512 - r.X) * 0.0004);
+          base(); x.translate(r.X, r.Y); x.transform(1, 0, skew, 1, 0, 0);
+          x.globalAlpha = al * (0.3 + 0.1 * w2); x.drawImage(r.img, -34, -h, 68, h);
+        });
+        x.restore();
+      }
+      function mountains(m, lit, glow){
+        if (m <= 0) return;
+        base(); x.save(); trace(body); x.clip();
+        x.globalAlpha = 1; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 1024);
+        x.globalAlpha = m; x.fillStyle = '#0b122a'; x.fillRect(0, 0, 1024, 1024);
+        poly('330,512 517,289 512,540 420,640 322,722 200,650', '#182542');
+        x.globalAlpha = m * (0.3 + 0.7 * lit);
+        poly('517,289 330,512 345,515 455,392 440,470 512,335', '#a9c4da');
+        poly('517,289 702,505 668,488 600,420 597,478 575,420 530,335', '#7e9ab8');
+        poly('515,445 560,520 505,525 420,630 322,722 440,560 505,525', '#7f9cba');
+        poly('515,445 512,540 400,650 322,722 470,545', '#b3cade');
+        poly('515,445 600,590 685,725 590,660 512,540', '#7893b2');
+        poly('335,510 345,515 325,580 235,640 300,560', '#5d789a');
+        poly('668,490 702,505 790,640 720,590', '#5d789a');
+        poly('256,446 232,520 150,595 215,505', '#9ab5cf');
+        poly('256,446 345,535 322,530 262,470', '#8fabc6');
+        poly('778,439 702,505 712,510 770,470', '#7e9ab8');
+        poly('778,439 800,520 870,595 835,505', '#8fabc6');
+        x.globalAlpha = m; poly('512,540 512,845 322,722', '#1c2540');
+        x.globalCompositeOperation = 'lighter'; x.globalAlpha = glow; x.lineJoin = 'round';
+        for (var j = 2; j < ridge.length - 1; j++){
+          var a = ridge[j - 1], b = ridge[j], mx = (a[0] + b[0]) / 2, col = mx > 320 && mx < 710 ? '255,70,180' : '60,235,240';
+          [[90,0.12],[50,0.18],[22,0.3],[8,0.6]].forEach(function(lw){
+            x.lineWidth = lw[0] * (1 + 0.1 * Math.sin(clock * 2));
+            x.strokeStyle = 'rgba(' + col + ',' + lw[1] + ')';
+            x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+          });
+        }
+        x.restore();
+      }
+      function rim(k){
+        if (k <= 0) return;
+        base(); x.save(); x.beginPath(); x.rect(0, 500, 512 * k, 500); x.rect(1024 - 512 * k, 500, 512 * k, 500); x.clip();
+        x.shadowColor = '#00dcff'; x.shadowBlur = 16;
+        poly('52,596 175,532 108,596 512,838 916,596 849,532 972,596 512,874', '#19e6ff');
+        x.shadowBlur = 0;
+        poly('80,596 150,552 108,596 512,838 916,596 874,552 944,596 512,857', '#0a78dc');
+        x.restore();
+      }
+      function draw(){
+        x.setTransform(1,0,0,1,0,0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+        x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+        var sf = ph(0.3, 2.5); x.fillStyle = '#fff';
+        stars.forEach(function(s){
+          x.globalAlpha = sf * (0.45 + 0.35 * Math.sin(clock * 1.5 + s[3]));
+          x.beginPath(); x.arc(s[0], s[1], s[2], 0, 7); x.fill();
+        });
+        x.globalAlpha = 1;
+        var al = ph(2.2, 5), grow = 0.2 + 0.8 * ph(2.2, 5.5);
+        aurora(al, grow);
+        mountains(ph(1.2, 3), ph(3, 6), al);
+        base(); x.save(); trace(body); x.clip(); aurora(0.24 * al, grow); x.restore();
+        rim(ph(0.2, 2));
+        x.setTransform(1,0,0,1,0,0);
+        var wmAlpha = ph(5.0, 6.5);
+        if (liteLogo.complete && liteLogo.naturalWidth > 0 && wmAlpha > 0){
+          var wmW = 290, wmH = Math.round(wmW * 255 / 516);
+          x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = wmAlpha;
+          x.drawImage(liteLogo, 271, 698, 516, 255, (W - wmW) / 2, 466, wmW, wmH);
+          x.restore();
+        }
+        var fadeOut = ph(15.0, 15.8);
+        x.textAlign = 'center';
+        x.globalAlpha = ph(5.0, 6.2) * (1 - fadeOut);
+        x.fillStyle = '#7fd8ff'; x.font = '500 17px "Plus Jakarta Sans", system-ui, sans-serif';
+        x.fillText(t < 11.5 ? 'Preparing desktop environment...' : 'Starting Polariz-Lite...', W / 2, 650);
+        x.globalAlpha = ph(0.2, 1.0) * (1 - fadeOut);
+        x.fillStyle = '#1b2a44'; x.fillRect(W / 2 - 150, 670, 300, 5);
+        x.fillStyle = '#22e6ff'; x.fillRect(W / 2 - 150, 670, 300 * ph(0.2, 15.0), 5);
+        x.globalAlpha = 1;
+      }
+      function loop(now){
+        if (last !== null && run){
+          var dt = Math.min(0.1, (now - last) / 1000);
+          t += dt; clock += dt;
+        }
+        last = now;
+        if (t > 16){ t = 0; stopAudio(); }
+        draw();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
     function setPower(mode, btn){
       document.querySelectorAll('.p-slider button').forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
@@ -778,7 +1146,7 @@
       document.getElementById('err-email').style.display = emailOk ? 'none' : 'block';
       document.getElementById('err-msg').style.display = msgOk ? 'none' : 'block';
       if (!emailOk || !msgOk) return false;
-      var url = 'https://github.com/INJAN-STUDIO/POLARIZ-OS/issues/new?title=' + encodeURIComponent('POLARIZ OS feedback') + '&body=' + encodeURIComponent(msg + '\n\nContact: ' + email);
+      var url = 'https://github.com/INJAN-STUDIO/POLARIZ-LITE/issues/new?title=' + encodeURIComponent('Polariz-Lite feedback') + '&body=' + encodeURIComponent(msg + '\n\nContact: ' + email);
       var ok = document.getElementById('fb-ok');
       ok.textContent = '';
       var a = document.createElement('a');
@@ -830,7 +1198,7 @@
       var heroFrame = document.getElementById('hero-frame');
       var heroImg = document.getElementById('hero-img');
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('header nav a'));
-      var sectionIds = ['preview', 'features', 'compare', 'download'];
+      var sectionIds = ['editions', 'preview', 'features', 'compare', 'download'];
       var sections = sectionIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
       var raf = 0;
 

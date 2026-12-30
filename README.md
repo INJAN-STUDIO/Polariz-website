@@ -1,6 +1,8 @@
-# POLARIZ OS Website
+# Polariz OS Website
 
 Repository: https://github.com/INJAN-STUDIO/Polariz-website
+
+Hosts the official site for the Polariz OS family (Polariz-Lite and Polariz Boreal).
 
 Host this website for free on **GitHub Pages** in 3 steps:
 
