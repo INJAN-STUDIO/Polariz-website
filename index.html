@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Polariz OS — Built to stay fast</title>
+  <link rel="icon" type="image/png" href="./images/polariz-mark-white.png" />
+  <link rel="apple-touch-icon" href="./images/polariz-mark-white.png" />
+  <title>Polariz OS-INJAN</title>
   <meta name="description" content="A free, open-source Linux desktop family by INJAN: Polariz-Lite for low-end PCs and Polariz Boreal coming soon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,11 +47,7 @@
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 64px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; flex-shrink: 0; isolation: isolate; }
     .brand img { width: 28px; height: 28px; object-fit: contain; mix-blend-mode: screen; }
-    nav { display: flex; align-items: center; gap: 28px; font-size: 0.875rem; font-weight: 500; color: #cbd5e1; }
-    nav a { position: relative; text-decoration: none; white-space: nowrap; transition: color 180ms ease; }
-    nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; border-radius: 999px; background: linear-gradient(90deg, #22d3ee, #7dd3fc, #c4b5fd); transform: scaleX(0); transform-origin: left center; opacity: 0; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease; }
-    nav a:hover, nav a.active { color: #fff; }
-    nav a:hover::after, nav a.active::after { transform: scaleX(1); opacity: 1; }
+    nav { display: none; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 12px; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background 160ms, border-color 160ms, color 160ms; }
     .btn-sm { height: 40px; padding: 0 16px; border-radius: 8px; }
     .btn-cyan { background: var(--cyan); color: #041219; }
@@ -58,12 +56,13 @@
     .btn-outline:hover { border-color: rgba(255,255,255,0.34); background: rgba(255,255,255,0.08); }
     .btn-bug { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.26); color: #fff; }
     .btn-bug:hover, .btn-bug.open { border-color: rgba(103,232,249,0.65); background: rgba(34,211,238,0.12); }
-    .hdr-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .mob-btn { display: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #f1f5f9; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-    .mob-nav { display: none; border-top: 1px solid var(--border-soft); background: #070c16; padding: 8px 18px 14px; }
+    .hdr-right { position: relative; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mob-btn { display: inline-flex; width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #f1f5f9; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background 160ms, border-color 160ms; }
+    .mob-btn:hover { border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.1); }
+    .mob-nav { display: none; position: absolute; right: 0; top: 48px; width: 220px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(7,12,22,0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 24px 60px -12px rgba(0,0,0,0.7); padding: 6px; z-index: 60; }
     .mob-nav.open { display: flex; flex-direction: column; }
-    .mob-nav a { display: flex; align-items: center; height: 44px; font-size: 0.92rem; font-weight: 500; color: #e2e8f0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .mob-nav a:last-child { border-bottom: 0; }
+    .mob-nav a { display: flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 8px; font-size: 0.875rem; font-weight: 500; color: #cbd5e1; text-decoration: none; transition: background 150ms, color 150ms; }
+    .mob-nav a:hover { background: rgba(255,255,255,0.07); color: #fff; }
 
     main, footer { position: relative; z-index: 10; }
     section { padding: 88px 0; scroll-margin-top: 64px; }
@@ -78,7 +77,7 @@
     .injan-badge img { width: 76px; height: 76px; object-fit: contain; }
     .hero-sub { max-width: 52ch; margin: 22px auto 34px; font-size: 1.1rem; color: #cbd5e1; }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .hero-frame { max-width: 980px; margin: 138px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #080e1a; box-shadow: 0 40px 100px -30px rgba(6,182,212,0.22); will-change: transform; }
+    .hero-frame { max-width: 980px; margin: 210px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #080e1a; box-shadow: 0 40px 100px -30px rgba(6,182,212,0.22); will-change: transform; }
     .hero-frame img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; will-change: transform; }
 
     /* Editions — dual split atmosphere: Ice Cyan (Lite) vs. Aurora Violet (Boreal) */
@@ -320,7 +319,7 @@
       .injan-badge img { width: 58px; height: 58px; }
       h1 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
       .hero-sub { font-size: 0.98rem; margin: 16px auto 26px; }
-      .hero-frame { margin-top: 112px; border-radius: 14px; }
+      .hero-frame { margin-top: 144px; border-radius: 14px; }
       .proof-strip { margin-top: 34px; grid-template-columns: 1fr; }
       .proof-item { padding: 16px 0; border-right: 0; border-bottom: 1px solid var(--border); }
       .proof-item:last-child { border-bottom: 0; }
@@ -388,27 +387,19 @@
         <img src="./images/polariz-mark-white.png" alt="" aria-hidden="true" />
         <span>Polariz OS</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <a href="#editions">Editions</a>
-        <a href="#preview">Preview</a>
-        <a href="#features">Why Polariz</a>
-        <a href="#compare">Compare</a>
-        <a href="#download">Download</a>
-        <a href="#faq">FAQ</a>
-      </nav>
       <div class="hdr-right">
         <button type="button" class="mob-btn" id="mob-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileNav()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
+        <div class="mob-nav" id="mob-nav" aria-label="Primary navigation">
+          <a href="#editions" onclick="closeMobileNav()">Editions</a>
+          <a href="#preview" onclick="closeMobileNav()">Preview</a>
+          <a href="#features" onclick="closeMobileNav()">Why Polariz</a>
+          <a href="#compare" onclick="closeMobileNav()">Compare</a>
+          <a href="#download" onclick="closeMobileNav()">Download</a>
+          <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+        </div>
       </div>
-    </div>
-    <div class="mob-nav" id="mob-nav" aria-label="Mobile navigation">
-      <a href="#editions" onclick="closeMobileNav()">Editions</a>
-      <a href="#preview" onclick="closeMobileNav()">Preview</a>
-      <a href="#features" onclick="closeMobileNav()">Why Polariz</a>
-      <a href="#compare" onclick="closeMobileNav()">Compare</a>
-      <a href="#download" onclick="closeMobileNav()">Download</a>
-      <a href="#faq" onclick="closeMobileNav()">FAQ</a>
     </div>
     <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
   </header>
