@@ -137,51 +137,138 @@
     .subtle { color: #dbeafe; }
     .monitor.warm .subtle { color: #d6d3d1; }
 
-    .p-topbar { position: absolute; inset: 0 0 auto 0; height: 28px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; border-width: 0 0 1px 0; }
-    .p-dot { width: 15px; height: 15px; border-radius: 4px; background: #22d3ee; color: #041219; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 9px; }
+    .p-topbar { position: absolute; inset: 0 0 auto 0; height: 28px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; border-width: 0 0 1px 0; z-index: 6; }
+    .p-topbar-sys { display: inline-flex; align-items: center; gap: 9px; }
+    .p-peek { width: 4px; height: 12px; border-radius: 2px; background: currentColor; opacity: 0.5; }
+    .p-dot { width: 16px; height: 16px; border-radius: 4px; background: #22d3ee; color: #041219; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 9px; }
     .monitor.warm .p-dot { background: #e2b88f; color: #1c1917; }
-    .p-card-left { position: absolute; left: 14px; top: 48px; width: 204px; border-radius: 12px; padding: 12px; font-size: 10.5px; }
-    .p-card-right { position: absolute; right: 14px; top: 42px; width: 232px; border-radius: 12px; padding: 14px; font-size: 11px; }
+    .p-card-left { position: absolute; left: 14px; top: 48px; width: 212px; border-radius: 12px; padding: 12px; font-size: 10.5px; z-index: 5; }
+    .p-card-right { position: absolute; right: 14px; top: 42px; width: 240px; border-radius: 12px; padding: 14px; font-size: 11px; z-index: 5; }
     .p-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
     .p-slider { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin-top: 10px; padding: 3px; border-radius: 8px; background: rgba(0,0,0,0.18); }
     .p-slider button { border: 0; background: transparent; color: inherit; font-size: 10px; font-weight: 600; padding: 6px 4px; border-radius: 6px; cursor: pointer; }
     .p-slider button.active { background: #22d3ee; color: #041219; }
     .monitor.warm .p-slider button.active { background: #e2b88f; color: #1c1917; }
-    .dock-wrap { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; }
-    .dock { display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px; border-radius: 999px; }
+    .dock-wrap { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; z-index: 8; }
+    .dock-area { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+    .dock-preview { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 12; display: none; }
+    .dock-preview.open { display: block; }
+    .dock-prev-card { width: 218px; border-radius: 12px; border: 1px solid rgba(155,238,255,0.45); background: rgba(11,22,40,0.92); padding: 10px; box-shadow: 0 14px 34px rgba(0,0,0,0.58); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #f1f5f9; }
+    .monitor.warm .dock-prev-card { border-color: rgba(255,255,255,0.22); background: rgba(23,20,21,0.94); }
+    .dock-prev-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 10.5px; font-weight: 600; }
+    .dock-prev-close { width: 17px; height: 17px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.16); color: #fff; font-size: 11px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .dock-prev-close:hover { background: #ef4444; }
+    .dock-prev-body { width: 100%; height: 82px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(135deg, rgba(22,45,77,0.92), rgba(10,24,41,0.96)); color: #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 9.5px; cursor: pointer; }
+    .monitor.warm .dock-prev-body { background: linear-gradient(135deg, rgba(42,35,34,0.92), rgba(20,18,19,0.96)); }
+    .dock-prev-body:hover { border-color: rgba(110,235,255,0.6); }
+    .monitor.warm .dock-prev-body:hover { border-color: rgba(226,184,143,0.55); }
+    .dock-prev-body img { width: 32px; height: 32px; object-fit: contain; }
+    .dock-prev-foot { margin-top: 7px; font-size: 9.5px; color: #cbd5e1; }
+    .dock-prev-chip { display: inline-block; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.1); }
+    .dock-tip { border-radius: 8px; border: 1px solid rgba(155,238,255,0.4); background: rgba(11,22,40,0.92); color: #fff; font-size: 10px; font-weight: 600; padding: 4px 10px; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .monitor.warm .dock-tip { border-color: rgba(255,255,255,0.2); background: rgba(23,20,21,0.94); }
+    .dock { display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px; border-radius: 999px; position: relative; overflow: hidden; }
+    .dock::before { content: ''; position: absolute; left: 20px; right: 20px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent); pointer-events: none; }
+    .monitor.warm .dock::before { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); }
     .dock-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: 0; padding: 0; cursor: pointer; }
     .dock-item img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.42)); transition: transform 150ms ease; will-change: transform; }
-    .dock-item:hover img { transform: scale(1.12) translateZ(0); }
-    .dock-dot { width: 4px; height: 4px; border-radius: 999px; background: #9af4ff; }
+    .dock-item:hover img, .dock-item:focus-visible img { transform: scale(1.14) translateZ(0); }
+    .dock-dot { width: 4px; height: 4px; border-radius: 999px; background: #9af4ff; transition: opacity 150ms ease; }
+    .dock-dot.off { opacity: 0; }
     .monitor.warm .dock-dot { background: #e2b88f; }
+    .mon-note { margin: 10px 0 0; font-size: 0.76rem; color: #94a3b8; text-align: center; }
 
     /* Lock screen */
     .lock-ui { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 44px 20px 36px; text-align: center; color: #ecf4ff; }
     .lock-card { border-radius: 14px; border: 1px solid rgba(110,235,255,0.28); background: rgba(11,22,48,0.74); padding: 14px 20px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .lock-input { width: 170px; height: 26px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); color: #cbd5e1; font-size: 11px; line-height: 26px; text-align: left; padding: 0 10px; }
 
-    /* Updater mock */
-    .upd-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(7,11,20,0.72); }
+    /* Updater full 5-stage preview */
+    .upd-toolbar { display: none; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .upd-toolbar.open { display: flex; }
+    .upd-stages { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 9px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); flex: 1; min-width: 240px; }
+    .upd-stages button { flex: 1; border: 0; background: transparent; color: #94a3b8; font-size: 0.72rem; font-weight: 600; padding: 6px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+    .upd-stages button.active { background: #0f172a; color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+    .hs-toggle { border: 1px solid rgba(251,191,36,0.42); background: rgba(245,158,11,0.14); color: #fde68a; border-radius: 8px; padding: 6px 10px; font-size: 0.72rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .hs-toggle.wifi { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #e2e8f0; }
+    .upd-topbar { position: relative; z-index: 6; height: 26px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); background: rgba(7,12,24,0.58); color: #f1f5f9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .monitor.warm .upd-topbar { background: rgba(20,18,19,0.68); }
+    .upd-tray { position: relative; display: inline-flex; align-items: center; background: transparent; border: 0; padding: 0; cursor: pointer; }
+    .upd-tray img { width: 14px; height: 14px; object-fit: contain; border-radius: 3px; }
+    .upd-tray-dot { position: absolute; right: -2px; top: -2px; width: 7px; height: 7px; border-radius: 999px; background: #22d3ee; border: 1px solid #05080f; }
+    .monitor.warm .upd-tray-dot { background: #e2b88f; }
+    .upd-tray-dot.restart { background: #34d399; }
+    .upd-tray-dot.hidden { display: none; }
+    .upd-notify-wrap { height: calc(100% - 26px); display: flex; align-items: flex-start; justify-content: flex-end; padding: 14px; }
+    .upd-notify-card { width: min(320px, 88%); border-radius: 14px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.88); padding: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); display: flex; gap: 11px; align-items: flex-start; }
+    .upd-wrap { height: calc(100% - 26px); display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(7,11,20,0.72); }
     .monitor.warm .upd-wrap { background: rgba(17,16,16,0.72); }
-    .upd-win { width: 100%; max-width: 420px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: rgba(13,21,34,0.95); padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+    .upd-win { width: 100%; max-width: 480px; max-height: 100%; display: flex; flex-direction: column; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: rgba(13,21,34,0.95); padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); overflow: hidden; }
     .monitor.warm .upd-win { background: rgba(23,21,21,0.95); }
-    .upd-inner { margin-top: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,31,49,0.9); padding: 14px; font-size: 12px; }
+    .upd-prefs { display: none; margin-top: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(2,6,23,0.78); padding: 10px 12px; font-size: 11px; color: #e2e8f0; gap: 7px; flex-direction: column; }
+    .upd-prefs.open { display: flex; }
+    .upd-prefs label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .upd-prefs input[type="checkbox"] { appearance: auto; -webkit-appearance: auto; width: 13px; height: 13px; accent-color: #22d3ee; cursor: pointer; }
+    .upd-inner { margin-top: 12px; flex: 1; overflow-y: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,31,49,0.9); padding: 14px; font-size: 12px; }
     .monitor.warm .upd-inner { background: rgba(34,31,30,0.92); }
+    .upd-list { margin-top: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(2,6,23,0.5); padding: 8px 10px; font-size: 10.5px; color: #cbd5e1; line-height: 1.55; }
+    .upd-prog-track { margin-top: 12px; height: 8px; width: 100%; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(2,6,23,0.9); overflow: hidden; }
+    .upd-prog-fill { height: 100%; width: 34%; border-radius: 999px; background: #22d3ee; transition: width 260ms ease; }
+    .monitor.warm .upd-prog-fill { background: #e2b88f; }
     .upd-accent { color: #22d3ee; }
     .monitor.warm .upd-accent { color: #e2b88f; }
-    .upd-btn { background: #22d3ee; color: #041219; border: 0; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .upd-btn { background: #22d3ee; color: #041219; border: 0; border-radius: 8px; padding: 7px 14px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .monitor.warm .upd-btn { background: #e2b88f; color: #1c1917; }
+    .upd-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .upd-btn-ghost { border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #e2e8f0; border-radius: 8px; padding: 7px 12px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .upd-btn-ghost:hover { background: rgba(255,255,255,0.14); }
+    .upd-btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+    .upd-actions { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .hotspot-box { margin-top: 10px; border-radius: 8px; border: 1px solid rgba(251,191,36,0.35); background: rgba(245,158,11,0.12); padding: 8px 10px; font-size: 11px; color: #fde68a; }
+    .lan-box { margin-top: 10px; border-radius: 8px; border: 1px solid rgba(34,211,238,0.35); background: rgba(6,182,212,0.12); padding: 8px 10px; font-size: 11px; color: #cffafe; }
+    .upd-details-btn { margin-top: 10px; background: transparent; border: 0; color: #94a3b8; font-size: 10.5px; font-weight: 600; padding: 0; cursor: pointer; }
+    .upd-details-btn:hover { color: #e2e8f0; }
+    .upd-details-box { display: none; margin-top: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(2,6,23,0.72); padding: 6px 9px; font-size: 10px; color: #94a3b8; }
+    .upd-details-box.open { display: block; }
 
-    /* Welcome & Boot */
-    .wel-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(7,11,20,0.68); }
-    .wel-win { width: 100%; max-width: 440px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: rgba(13,21,34,0.94); padding: 22px; text-align: center; }
+    /* Welcome 4-step wizard */
+    .wel-wrap { height: 100%; display: flex; flex-direction: column; padding: 16px 18px; background: rgba(7,11,20,0.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .wel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .wel-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+    .wel-tabs button { border: 0; border-bottom: 2px solid transparent; background: transparent; color: #94a3b8; font-size: 11px; font-weight: 600; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
+    .wel-tabs button.active { color: #fff; border-bottom-color: #22d3ee; }
+    .wel-card { flex: 1; display: flex; flex-direction: column; justify-content: center; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); background: rgba(15,23,42,0.84); padding: 20px 24px; overflow-y: auto; }
+    .wel-step { display: none; }
+    .wel-step.active { display: block; }
+    .wel-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+    .wel-wall-opt { border: 1px solid rgba(255,255,255,0.18); background: rgba(30,41,59,0.58); color: #f8fafc; border-radius: 10px; padding: 10px; text-align: left; cursor: pointer; transition: border-color 140ms ease; }
+    .wel-wall-opt.active { border-color: #22d3ee; }
+    .wel-wall-opt img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; margin-bottom: 7px; display: block; }
+    .wel-stat { border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(30,41,59,0.5); padding: 11px 12px; }
+    .wel-stat small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22d3ee; }
+    .wel-stat strong { display: block; margin-top: 3px; font-size: 0.88rem; }
+    .wel-app { display: flex; align-items: center; gap: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(30,41,59,0.5); padding: 10px 12px; }
+    .wel-app img { width: 30px; height: 30px; object-fit: contain; flex: 0 0 30px; }
+    .wel-app strong { display: block; font-size: 0.8rem; color: #fff; }
+    .wel-app span { display: block; font-size: 0.7rem; color: #94a3b8; }
+    .wel-foot { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .wel-check { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #94a3b8; cursor: pointer; }
+    .wel-check input { appearance: auto; -webkit-appearance: auto; accent-color: #22d3ee; width: 13px; height: 13px; cursor: pointer; }
+
+    /* Boot splash + full playback controls */
     .boot-wrap { position: relative; height: 100%; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; overflow: hidden; }
     .boot-wrap img { width: 156px; height: 156px; object-fit: contain; }
     .boot-wrap canvas { display: block; width: 100%; height: 100%; }
-    .boot-ctrls { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; z-index: 4; }
-    .boot-ctrls button { border: 1px solid rgba(255,255,255,0.22); background: rgba(7,12,22,0.78); color: #e2e8f0; border-radius: 8px; padding: 6px 11px; font-size: 11px; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px); }
-    .boot-ctrls button.primary { background: #22d3ee; color: #041219; border-color: #22d3ee; }
+    .boot-controls { display: none; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .boot-controls.open { display: flex; }
+    .boot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .boot-btns { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .boot-btns button { border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.85); color: #e2e8f0; border-radius: 8px; padding: 7px 12px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .boot-btns button:hover { background: rgba(30,41,59,0.95); }
+    .boot-btns button.primary { background: #22d3ee; color: #041219; border-color: #22d3ee; }
+    .boot-btns button.primary:hover { background: #67e8f9; }
+    .boot-phase { font-size: 11.5px; color: #94a3b8; }
+    .boot-range { width: 100%; appearance: auto; -webkit-appearance: auto; accent-color: #22d3ee; cursor: pointer; height: 6px; }
     .boot-bar { width: 140px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
     .boot-bar i { display: block; width: 42%; height: 100%; background: linear-gradient(90deg, #22d3ee, #c4b5fd); border-radius: 999px; animation: slide 1.8s ease-in-out infinite; }
     @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
@@ -335,14 +422,17 @@
       .monitor.warm .glass { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(20,18,19,0.76); }
       input, textarea { font-size: 16px; }
       .p-topbar { font-size: 10px; padding: 0 10px; }
-      .p-card-right { left: 12px; right: 12px; top: 44px; width: auto; max-width: 268px; margin: 0 auto; padding: 12px; }
+      .p-card-left { display: none; }
+      .p-card-right { left: 12px; right: 12px; top: 42px; width: auto; max-width: 268px; margin: 0 auto; padding: 12px; }
       .dock-wrap { bottom: 10px; }
       .dock { gap: 10px; padding: 7px 14px; }
       .dock-item img { width: 28px; height: 28px; }
       .lock-ui { min-height: 300px; padding: 36px 16px 26px; }
       .upd-wrap, .wel-wrap { min-height: 300px; padding: 12px; }
-      .upd-win, .wel-win { padding: 14px; border-radius: 12px; }
-      .upd-inner { padding: 12px; }
+      .upd-win { padding: 13px; border-radius: 12px; }
+      .upd-inner { padding: 11px; }
+      .wel-card { padding: 14px; }
+      .wel-grid-2 { grid-template-columns: 1fr; }
       .dl-card { padding: 22px; border-radius: 14px; }
       .spec-row { font-size: 0.85rem; }
       .cmd-box { padding: 10px 12px; }
@@ -513,6 +603,17 @@
             </div>
           </div>
 
+          <div class="upd-toolbar" id="upd-toolbar">
+            <div class="upd-stages" role="tablist" aria-label="Update stage">
+              <button type="button" data-ustage="notify" onclick="setUpdateStage('notify')">Notification</button>
+              <button type="button" data-ustage="available" class="active" onclick="setUpdateStage('available')">Available</button>
+              <button type="button" data-ustage="installing" onclick="setUpdateStage('installing')">Installing</button>
+              <button type="button" data-ustage="restart" onclick="setUpdateStage('restart')">Restart</button>
+              <button type="button" data-ustage="up-to-date" onclick="setUpdateStage('up-to-date')">Up to date</button>
+            </div>
+            <button type="button" class="hs-toggle" id="hs-btn" onclick="toggleHotspot()">Hotspot warning: On</button>
+          </div>
+
           <div class="monitor " id="monitor">
             <img class="bg" id="mon-bg" src="./images/polariz-bears.png" alt="" />
             <div class="scrim" id="mon-scrim" style="background:linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.08) 55%, rgba(0,0,0,0.28))"></div>
@@ -521,15 +622,22 @@
             <div class="view-panel active" id="panel-desktop">
               <div class="p-topbar glass">
                 <div style="display:flex;align-items:center;gap:7px;font-weight:600">
-                  <span class="p-dot">P</span><span>Polariz-Lite</span>
+                  <span class="p-dot" title="Polariz Launchpad">
+                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                  </span>
+                  <span>Polariz-Lite</span>
                 </div>
                 <span class="mono subtle">14:35</span>
-                <span class="mono subtle">Wi-Fi &middot; 74%</span>
+                <span class="p-topbar-sys subtle">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+                  <span class="p-peek" aria-hidden="true"></span>
+                </span>
               </div>
 
               <div class="p-card-left glass">
                 <div style="font-weight:700;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.14)">Polariz-Lite</div>
-                <div class="p-row"><span class="subtle">Flush</span><span class="mono">5s</span></div>
+                <div class="p-row"><span class="subtle">Base</span><span class="mono">Kinoite GTS</span></div>
                 <div class="p-row"><span class="subtle">AutoSave</span><span class="mono">1 min</span></div>
                 <div class="p-row"><span class="subtle">Shutdown</span><span class="mono">10% batt</span></div>
                 <div class="p-row"><span class="subtle">Updates</span><span class="mono">notify only</span></div>
@@ -544,12 +652,16 @@
                   <button type="button" class="active" onclick="setPower('balanced', this)">Balanced</button>
                   <button type="button" onclick="setPower('perf', this)">Perf.</button>
                 </div>
-                <div class="p-row" style="margin-top:10px"><span class="subtle">Profile</span><span class="mono" id="pwr-prof" style="font-size:10px">resilient-ac</span></div>
-                <div class="subtle" id="pwr-note" style="margin-top:4px;font-size:10px">Fast flush safety &middot; Efficient CPU</div>
+                <div class="p-row" style="margin-top:10px"><span class="subtle">TuneD</span><span class="mono" id="pwr-prof" style="font-size:10px">resilient-ac</span></div>
+                <div class="p-row"><span class="subtle">Writeback</span><span class="mono" style="font-size:10px">0.5s &middot; Btrfs 5s</span></div>
+                <div class="subtle" id="pwr-note" style="margin-top:5px;font-size:10px;line-height:1.35">Fast flush safety &middot; Efficient CPU &amp; display</div>
               </div>
 
               <div class="dock-wrap">
-                <div class="dock glass" id="dock-bar"></div>
+                <div class="dock-area" id="dock-area">
+                  <div class="dock-preview" id="dock-preview"></div>
+                  <div class="dock glass" id="dock-bar"></div>
+                </div>
               </div>
             </div>
 
@@ -567,43 +679,129 @@
               </div>
             </div>
 
-            <!-- UPDATE VIEW -->
+            <!-- UPDATE VIEW (Full 5-stage interactive window) -->
             <div class="view-panel" id="panel-update">
-              <div class="upd-wrap">
-                <div class="upd-win">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-                    <div style="display:flex;align-items:center;gap:10px">
-                      <img src="./images/polariz-lite-logo.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:contain" />
-                      <div><strong style="font-size:13px;display:block;line-height:1.1">Software Update</strong><span style="font-size:10px;color:#94a3b8;display:inline-flex;align-items:baseline;gap:4px"><span class="ed-polariz">Polariz</span><span class="ed-lite"><span class="ed-dash">-</span>Lite</span> &middot; Zero-terminal</span></div>
+              <div class="upd-topbar">
+                <div style="display:flex;align-items:center;gap:6px;font-weight:600">
+                  <img src="./images/polariz-lite-logo.png" alt="" style="width:14px;height:14px;border-radius:3px;object-fit:contain" />
+                  <span>Polariz-Lite</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <button type="button" class="upd-tray" onclick="setUpdateStage(curUpdateStage==='notify'?'available':'notify')" title="Software Update tray icon">
+                    <img src="./images/polariz-lite-logo.png" alt="Update tray" />
+                    <span class="upd-tray-dot" id="upd-tray-dot"></span>
+                  </button>
+                  <span class="mono" style="color:#cbd5e1">12:40</span>
+                </div>
+              </div>
+
+              <div class="upd-notify-wrap" id="upd-notify-view" style="display:none">
+                <div class="upd-notify-card">
+                  <img src="./images/polariz-lite-logo.png" alt="" style="width:32px;height:32px;border-radius:8px;object-fit:contain;flex:0 0 32px" />
+                  <div style="flex:1;min-width:0">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                      <span style="font-size:10px;font-weight:700;letter-spacing:0.06em;color:#e2e8f0">Polariz-Lite</span>
+                      <button type="button" onclick="setUpdateStage('available')" aria-label="Open updater" style="background:transparent;border:0;color:#94a3b8;cursor:pointer;font-size:14px;line-height:1">&times;</button>
                     </div>
-                    <button type="button" onclick="toggleHotspot()" id="hs-btn" style="border:1px solid rgba(251,191,36,0.4);background:rgba(245,158,11,0.14);color:#fde68a;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:600;cursor:pointer">Hotspot warning: On</button>
-                  </div>
-                  <div class="upd-inner">
-                    <span class="upd-accent" style="font-size:9px;font-weight:700;letter-spacing:0.08em">UPDATES AVAILABLE</span>
-                    <div style="font-weight:700;font-size:13px;margin-top:4px">Polariz-Lite and 3 apps ready</div>
-                    <div class="hotspot-box" id="hs-warn">You&apos;re on a metered mobile hotspot — waiting for Wi-Fi saves data.</div>
-                    <div id="lan-box" style="display:none;margin-top:10px;border-radius:8px;border:1px solid rgba(34,211,238,0.35);background:rgba(6,182,212,0.12);padding:8px 10px;font-size:11px;color:#cffafe">1 nearby Polariz-Lite PC found on Wi-Fi — app updates pull locally.</div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px">
-                      <span style="font-size:11px;color:#94a3b8">Apps 64.2 MB</span>
-                      <button type="button" class="upd-btn" onclick="this.textContent='Up to date'">Download &amp; Install</button>
+                    <strong style="display:block;font-size:12px;color:#fff;margin-top:2px">Polariz-Lite &amp; App Updates Available</strong>
+                    <p style="margin:4px 0 0;font-size:11px;color:#cbd5e1;line-height:1.4">New system update plus 3 app updates ready. (64.2 MB apps)</p>
+                    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+                      <button type="button" class="upd-btn" onclick="setUpdateStage('available')">Update Now</button>
+                      <button type="button" class="upd-btn-ghost" onclick="setUpdateStage('up-to-date')">Remind me tomorrow</button>
                     </div>
                   </div>
                 </div>
               </div>
+
+              <div class="upd-wrap" id="upd-win-view">
+                <div class="upd-win">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <img src="./images/polariz-lite-logo.png" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:contain" />
+                      <div><strong style="font-size:13px;display:block;line-height:1.15">Software Update</strong><span style="font-size:10.5px;color:#94a3b8;display:inline-flex;align-items:baseline;gap:4px"><span class="ed-polariz">Polariz</span><span class="ed-lite"><span class="ed-dash">-</span>Lite</span> &middot; Version 12.1</span></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <button type="button" class="upd-btn-ghost" id="upd-prefs-btn" onclick="toggleUpdPrefs()" style="padding:5px 9px;font-size:10.5px">Preferences</button>
+                      <button type="button" onclick="setUpdateStage('notify')" aria-label="Minimize to notification" style="background:transparent;border:0;color:#94a3b8;cursor:pointer;font-size:16px;line-height:1;padding:2px 4px">&times;</button>
+                    </div>
+                  </div>
+
+                  <div class="upd-prefs" id="upd-prefs">
+                    <label><input type="checkbox" id="pref-autocheck" onchange="renderUpdateBody()" /> Check for updates automatically</label>
+                    <label><input type="checkbox" id="pref-wifi" checked /> Only notify on Wi-Fi (skip metered hotspots)</label>
+                    <label style="border-top:1px solid rgba(255,255,255,0.1);padding-top:6px"><input type="checkbox" id="pref-lan" checked onchange="renderUpdateBody()" /> Share updates with nearby Polariz-Lite PCs</label>
+                  </div>
+
+                  <div class="upd-inner" id="upd-inner"></div>
+
+                  <div class="upd-actions" id="upd-actions"></div>
+                </div>
+              </div>
             </div>
 
-            <!-- WELCOME VIEW -->
+            <!-- WELCOME VIEW (Full 4-step wizard) -->
             <div class="view-panel" id="panel-welcome">
               <div class="wel-wrap">
-                <div class="wel-win">
-                  <div style="width:76px;height:76px;margin:0 auto 12px;border-radius:16px;background:#000;border:1px solid rgba(255,255,255,0.16);padding:5px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-                    <img src="./images/polariz-lite-logo.png" alt="Polariz-Lite" style="width:100%;height:100%;object-fit:contain;display:block" />
+                <div class="wel-head">
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase"><span class="ed-polariz">Polariz</span><span class="ed-lite"><span class="ed-dash">-</span>Lite</span></span>
+                  <div class="wel-tabs" role="tablist" aria-label="Welcome wizard steps">
+                    <button type="button" class="active" data-wstep="0" onclick="setWelStep(0)">Welcome</button>
+                    <button type="button" data-wstep="1" onclick="setWelStep(1)">Appearance</button>
+                    <button type="button" data-wstep="2" onclick="setWelStep(2)">Resilience</button>
+                    <button type="button" data-wstep="3" onclick="setWelStep(3)">Get Started</button>
                   </div>
-                  <h3 class="display" style="margin:0;font-size:1.25rem">Welcome to Polariz-Lite</h3>
-                  <p style="font-size:12px;color:#cbd5e1;margin:8px 0 16px">Choose your default wallpaper. No cloud account or telemetry required.</p>
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                    <button type="button" onclick="setWallpaper('bears')" style="border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);color:#fff;border-radius:10px;padding:6px;cursor:pointer;font-size:11px"><img src="./images/polariz-bears.png" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:4px;display:block" />Polariz Bears</button>
-                    <button type="button" onclick="setWallpaper('warm')" style="border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);color:#fff;border-radius:10px;padding:6px;cursor:pointer;font-size:11px"><img src="./images/polariz-warm.jpg" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:4px;display:block" />Warm Colors</button>
+                </div>
+
+                <div class="wel-card">
+                  <div class="wel-step active" id="wel-step-0" style="text-align:center">
+                    <div style="width:82px;height:82px;margin:0 auto 12px;border-radius:18px;background:#000;border:1px solid rgba(255,255,255,0.16);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+                      <img src="./images/polariz-lite-logo.png" alt="Polariz-Lite" style="width:100%;height:100%;object-fit:contain;display:block" />
+                    </div>
+                    <h3 class="display" style="margin:0;font-size:1.35rem;color:#fff">Welcome to Polariz-Lite</h3>
+                    <p style="font-size:12px;color:#cbd5e1;margin:8px auto 0;max-width:38ch">Built to stay fast when power and data don&apos;t. No online account or telemetry required.</p>
+                    <p style="font-size:10.5px;color:#64748b;margin:12px 0 0">Polariz Glass v12.1 &middot; Built by INJAN</p>
+                  </div>
+
+                  <div class="wel-step" id="wel-step-1">
+                    <h3 class="display" style="margin:0;font-size:1.05rem;color:#fff">Choose your backdrop</h3>
+                    <p style="margin:4px 0 0;font-size:11.5px;color:#94a3b8">Your translucent top bar and Shore Dock are preconfigured.</p>
+                    <div class="wel-grid-2">
+                      <button type="button" class="wel-wall-opt" id="wel-opt-bears" onclick="setWallpaperKeepTab('bears')">
+                        <img src="./images/polariz-bears.png" alt="" />
+                        <strong style="display:block;font-size:0.82rem">Polariz Bears</strong>
+                        <span style="display:block;font-size:0.7rem;color:#94a3b8;margin-top:2px">Snowy valley polar bears under aurora sky.</span>
+                      </button>
+                      <button type="button" class="wel-wall-opt" id="wel-opt-warm" onclick="setWallpaperKeepTab('warm')">
+                        <img src="./images/polariz-warm.jpg" alt="" />
+                        <strong style="display:block;font-size:0.82rem">Polariz Warm Colors</strong>
+                        <span style="display:block;font-size:0.7rem;color:#94a3b8;margin-top:2px">Warm aurora tones with luminous reflection.</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="wel-step" id="wel-step-2">
+                    <h3 class="display" style="margin:0;font-size:1.05rem;color:#fff">Built for outages &amp; low data</h3>
+                    <p style="margin:4px 0 0;font-size:11.5px;color:#94a3b8">Active protection configured out of the box.</p>
+                    <div class="wel-grid-2">
+                      <div class="wel-stat"><small>Power profile</small><strong class="mono">resilient-ac</strong></div>
+                      <div class="wel-stat"><small>Btrfs commit</small><strong class="mono">5 seconds</strong></div>
+                      <div class="wel-stat"><small>Battery shutdown</small><strong class="mono">10% left</strong></div>
+                      <div class="wel-stat"><small>Background updates</small><strong class="mono">Paused</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="wel-step" id="wel-step-3">
+                    <h3 class="display" style="margin:0;font-size:1.05rem;color:#fff">You are ready to go</h3>
+                    <p style="margin:4px 0 0;font-size:11.5px;color:#94a3b8">Reopen anytime from Polariz Launchpad.</p>
+                    <div class="wel-grid-2" id="wel-apps-grid"></div>
+                  </div>
+                </div>
+
+                <div class="wel-foot">
+                  <label class="wel-check"><input type="checkbox" checked /> Show on startup</label>
+                  <div style="display:flex;gap:8px">
+                    <button type="button" class="upd-btn-ghost" id="wel-back" onclick="setWelStep(Math.max(0, curWelStep-1))" style="display:none">Back</button>
+                    <button type="button" class="upd-btn" id="wel-next" onclick="setWelStep(curWelStep<3?curWelStep+1:0)">Get Started</button>
                   </div>
                 </div>
               </div>
@@ -613,13 +811,23 @@
             <div class="view-panel" id="panel-boot">
               <div class="boot-wrap">
                 <canvas id="aurora-boot-canvas" width="1280" height="800"></canvas>
-                <div class="boot-ctrls">
-                  <button type="button" class="primary" onclick="auroraPlaySound()">Play with sound</button>
-                  <button type="button" id="aurora-pause-btn" onclick="auroraTogglePause()">Pause</button>
-                  <button type="button" onclick="auroraMute()">Mute</button>
-                </div>
               </div>
             </div>
+          </div>
+
+          <p class="mon-note" id="mon-note">Hover or click any dock icon to preview open windows, or switch Power &amp; Battery modes.</p>
+
+          <div class="boot-controls" id="boot-controls">
+            <div class="boot-row">
+              <div class="boot-btns">
+                <button type="button" class="primary" onclick="auroraPlaySound()">Play with sound</button>
+                <button type="button" id="aurora-pause-btn" onclick="auroraTogglePause()">Pause</button>
+                <button type="button" id="aurora-mute-btn" onclick="auroraToggleMute()">Mute</button>
+                <button type="button" onclick="auroraReplay()">Replay</button>
+              </div>
+              <span class="mono boot-phase" id="aurora-phase">0.0s / 16s &middot; Rim &amp; starfield</span>
+            </div>
+            <input type="range" class="boot-range" id="aurora-scrub" min="0" max="16" step="0.1" value="0" aria-label="Aurora boot animation timeline" oninput="auroraScrub(this.value)" />
           </div>
         </div>
 
@@ -809,24 +1017,126 @@
 
   <script>
     var DOCK = [{"label":"Files","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22db%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23c9f4ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a9b8ff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gd%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.35%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233fa8f0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c3fb8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gld%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22cp%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%20fill%3D%22%232a7ae0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%20fill%3D%22url(%23gd)%22%2F%3E%3Cpath%20d%3D%22M26%204H70A22%2022%200%200%201%2092%2026V44C70%2052%2028%2052%204%2044V26A22%2022%200%200%201%2026%204Z%22%20fill%3D%22url(%23gld)%22%2F%3E%3Crect%20x%3D%224.5%22%20y%3D%224.5%22%20width%3D%2287%22%20height%3D%2287%22%20rx%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cg%20clip-path%3D%22url(%23cp)%22%3E%3Cg%20transform%3D%22translate(-1%204)%20scale(1.02)%22%3E%3Cpath%20d%3D%22M46%2019C54%2010%2064%206%2077%2011C65%2014%2061%2021%2058%2027Z%22%20fill%3D%22url(%23db)%22%2F%3E%3Cpath%20d%3D%22M6%2044C14%2041%2020%2038%2024%2032C30%2025%2044%2019%2058%2022C74%2025%2082%2040%2082%2058C82%2064%2081%2068%2079%2072C84%2068%2090%2063%2095%2057C95%2070%2088%2080%2078%2082C74%2088%2068%2090%2062%2090C66%2084%2070%2078%2072%2072C72%2060%2066%2050%2056%2046C46%2040%2036%2043%2028%2045C20%2047%2012%2047%206%2044Z%22%20fill%3D%22url(%23db)%22%2F%3E%3Cpath%20d%3D%22M10%2045C24%2046%2034%2041%2046%2041C60%2043%2068%2052%2072%2066%22%20fill%3D%22none%22%20stroke%3D%22%232a58c8%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%2074C14%2066%2026%2082%2042%2074S70%2066%2096%2076V96H0Z%22%20fill%3D%22%238fe0ff%22%20fill-opacity%3D%22.42%22%2F%3E%3Cpath%20d%3D%22M0%2074C14%2066%2026%2082%2042%2074S70%2066%2096%2076%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-opacity%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0%2084C16%2078%2028%2092%2046%2084S74%2078%2096%2086V96H0Z%22%20fill%3D%22%232a58c8%22%20fill-opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M0%2084C16%2078%2028%2092%2046%2084S74%2078%2096%2086%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-opacity%3D%22.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2260%22%20r%3D%222.4%22%20fill-opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2252%22%20r%3D%221.7%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2254%22%20r%3D%221.4%22%20fill-opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2263%22%20r%3D%221.3%22%20fill-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Crect%20x%3D%224.5%22%20y%3D%224.5%22%20width%3D%2287%22%20height%3D%2287%22%20rx%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E"},{"label":"Browser","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2364f0d2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314869a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%2220%22%2F%3E%3Cpath%20d%3D%22M28%2048h40M48%2028c-9%209-9%2031%200%2040M48%2028c9%209%209%2031%200%2040%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"LibreOffice","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd682%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eb7846%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2228%22%20y%3D%2224%22%20width%3D%2238%22%20height%3D%2248%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M36%2038h22M36%2048h22M36%2058h12%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"Konsole","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a08cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233c32b8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%2036l14%2012-14%2012%22%2F%3E%3Cpath%20d%3D%22M50%2062h18%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"Y.O.T.A.","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ybg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2324335c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230e152b%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22yrim%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2360f6ff%22%20stop-opacity%3D%220.75%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c06bff%22%20stop-opacity%3D%220.75%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22yvis%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b1122%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23111a34%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23ybg)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.4%22%20fill%3D%22none%22%20stroke%3D%22url(%23yrim)%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2230%22%20width%3D%2256%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22url(%23yvis)%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2050a6.5%206.5%200%200%201%2012%200%22%20fill%3D%22none%22%20stroke%3D%22%2336f0ff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M52%2050a6.5%206.5%200%200%201%2012%200%22%20fill%3D%22none%22%20stroke%3D%22%23c36aff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"}];
+    var WEL_APPS = [{"label":"Discover Apps","note":"Flatpak & RPMs","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235aaaff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232846c8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%2036h36l-3%2028H33z%22%2F%3E%3Cpath%20d%3D%22M40%2036c0-12%2016-12%2016%200%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"Browser","note":"Session restore on","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2364f0d2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314869a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%2220%22%2F%3E%3Cpath%20d%3D%22M28%2048h40M48%2028c-9%209-9%2031%200%2040M48%2028c9%209%209%2031%200%2040%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"},{"label":"Files (Dolphin)","note":"Local storage","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22db%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23c9f4ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a9b8ff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gd%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.35%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233fa8f0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c3fb8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gld%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22cp%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%20fill%3D%22%232a7ae0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2222%22%20fill%3D%22url(%23gd)%22%2F%3E%3Cpath%20d%3D%22M26%204H70A22%2022%200%200%201%2092%2026V44C70%2052%2028%2052%204%2044V26A22%2022%200%200%201%2026%204Z%22%20fill%3D%22url(%23gld)%22%2F%3E%3Crect%20x%3D%224.5%22%20y%3D%224.5%22%20width%3D%2287%22%20height%3D%2287%22%20rx%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cg%20clip-path%3D%22url(%23cp)%22%3E%3Cg%20transform%3D%22translate(-1%204)%20scale(1.02)%22%3E%3Cpath%20d%3D%22M46%2019C54%2010%2064%206%2077%2011C65%2014%2061%2021%2058%2027Z%22%20fill%3D%22url(%23db)%22%2F%3E%3Cpath%20d%3D%22M6%2044C14%2041%2020%2038%2024%2032C30%2025%2044%2019%2058%2022C74%2025%2082%2040%2082%2058C82%2064%2081%2068%2079%2072C84%2068%2090%2063%2095%2057C95%2070%2088%2080%2078%2082C74%2088%2068%2090%2062%2090C66%2084%2070%2078%2072%2072C72%2060%2066%2050%2056%2046C46%2040%2036%2043%2028%2045C20%2047%2012%2047%206%2044Z%22%20fill%3D%22url(%23db)%22%2F%3E%3Cpath%20d%3D%22M10%2045C24%2046%2034%2041%2046%2041C60%2043%2068%2052%2072%2066%22%20fill%3D%22none%22%20stroke%3D%22%232a58c8%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%2074C14%2066%2026%2082%2042%2074S70%2066%2096%2076V96H0Z%22%20fill%3D%22%238fe0ff%22%20fill-opacity%3D%22.42%22%2F%3E%3Cpath%20d%3D%22M0%2074C14%2066%2026%2082%2042%2074S70%2066%2096%2076%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-opacity%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0%2084C16%2078%2028%2092%2046%2084S74%2078%2096%2086V96H0Z%22%20fill%3D%22%232a58c8%22%20fill-opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M0%2084C16%2078%2028%2092%2046%2084S74%2078%2096%2086%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-opacity%3D%22.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2260%22%20r%3D%222.4%22%20fill-opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2252%22%20r%3D%221.7%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2254%22%20r%3D%221.4%22%20fill-opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2263%22%20r%3D%221.3%22%20fill-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Crect%20x%3D%224.5%22%20y%3D%224.5%22%20width%3D%2287%22%20height%3D%2287%22%20rx%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E"},{"label":"Project Docs","note":"github.com/INJAN-STUDIO/POLARIZ-LITE","src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.3%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd682%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eb7846%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2221%22%20fill%3D%22url(%23h)%22%2F%3E%3Crect%20x%3D%226.7%22%20y%3D%226.7%22%20width%3D%2282.6%22%20height%3D%2282.6%22%20rx%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2228%22%20y%3D%2224%22%20width%3D%2238%22%20height%3D%2248%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M36%2038h22M36%2048h22M36%2058h12%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"}];
+    var OS_NAME = 'Polariz-Lite';
     var curTab = 'desktop';
     var curScreen = 'desktop';
     var isWarm = false;
     var hotspotOn = true;
+    var curUpdateStage = 'available';
+    var updProgress = 34;
+    var updTimer = null;
+    var updDetailsOpen = false;
+    var curWelStep = 0;
+    var hoveredDock = null;
+    var runningApps = { Files: true, Browser: true, Konsole: true };
 
-    (function renderDock(){
+    function renderDockPreview(){
+      var box = document.getElementById('dock-preview');
+      if (!box) return;
+      if (!hoveredDock) {
+        box.classList.remove('open');
+        box.textContent = '';
+        return;
+      }
+      var item = DOCK.filter(function(d){ return d.label === hoveredDock; })[0];
+      box.textContent = '';
+      if (runningApps[hoveredDock]) {
+        var card = document.createElement('div');
+        card.className = 'dock-prev-card';
+        var head = document.createElement('div');
+        head.className = 'dock-prev-head';
+        var title = document.createElement('span');
+        title.textContent = hoveredDock;
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'dock-prev-close';
+        closeBtn.title = 'Close ' + hoveredDock;
+        closeBtn.textContent = '×';
+        closeBtn.onclick = function(ev){
+          ev.stopPropagation();
+          runningApps[hoveredDock] = false;
+          hoveredDock = null;
+          renderDock();
+          renderDockPreview();
+        };
+        head.appendChild(title); head.appendChild(closeBtn);
+        var body = document.createElement('button');
+        body.type = 'button';
+        body.className = 'dock-prev-body';
+        body.onclick = function(){ hoveredDock = null; renderDockPreview(); };
+        if (item) {
+          var im = document.createElement('img');
+          im.src = item.src; im.alt = '';
+          body.appendChild(im);
+        }
+        var hint = document.createElement('span');
+        hint.textContent = 'Live window preview · click to open';
+        body.appendChild(hint);
+        var foot = document.createElement('div');
+        foot.className = 'dock-prev-foot';
+        var chip = document.createElement('span');
+        chip.className = 'dock-prev-chip';
+        chip.textContent = '+ New window';
+        foot.appendChild(chip);
+        card.appendChild(head); card.appendChild(body); card.appendChild(foot);
+        box.appendChild(card);
+      } else {
+        var tip = document.createElement('div');
+        tip.className = 'dock-tip';
+        tip.textContent = hoveredDock;
+        box.appendChild(tip);
+      }
+      box.classList.add('open');
+    }
+
+    function renderDock(){
       var bar = document.getElementById('dock-bar');
+      if (!bar) return;
+      bar.textContent = '';
       DOCK.forEach(function(item){
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'dock-item';
         b.title = item.label;
+        b.onmouseenter = function(){ hoveredDock = item.label; renderDockPreview(); };
+        b.onclick = function(){
+          runningApps[item.label] = true;
+          hoveredDock = item.label;
+          renderDock();
+          renderDockPreview();
+        };
         var img = document.createElement('img');
         img.src = item.src; img.alt = item.label;
         var dot = document.createElement('span');
-        dot.className = 'dock-dot';
+        dot.className = 'dock-dot' + (runningApps[item.label] ? '' : ' off');
         b.appendChild(img); b.appendChild(dot);
         bar.appendChild(b);
+      });
+    }
+    var dockArea = document.getElementById('dock-area');
+    if (dockArea) {
+      dockArea.addEventListener('mouseleave', function(){ hoveredDock = null; renderDockPreview(); });
+    }
+    renderDock();
+
+    (function renderWelcomeApps(){
+      var grid = document.getElementById('wel-apps-grid');
+      if (!grid) return;
+      WEL_APPS.forEach(function(app){
+        var el = document.createElement('div');
+        el.className = 'wel-app';
+        var img = document.createElement('img');
+        img.src = app.src; img.alt = app.label;
+        var meta = document.createElement('div');
+        meta.style.minWidth = '0';
+        var st = document.createElement('strong');
+        st.textContent = app.label;
+        var sp = document.createElement('span');
+        sp.textContent = app.note;
+        meta.appendChild(st); meta.appendChild(sp);
+        el.appendChild(img); el.appendChild(meta);
+        grid.appendChild(el);
       });
     })();
 
@@ -834,10 +1144,15 @@
       var mon = document.getElementById('monitor');
       var bg = document.getElementById('mon-bg');
       var seg = document.getElementById('screen-seg');
+      var updBar = document.getElementById('upd-toolbar');
+      var bootCtrls = document.getElementById('boot-controls');
+      var monNote = document.getElementById('mon-note');
       var meta = document.getElementById('stage-meta');
       var label = document.getElementById('stage-label');
-      mon.classList.toggle('warm', isWarm && curScreen === 'desktop');
+      mon.classList.toggle('warm', isWarm && (curScreen === 'desktop' || curTab === 'update'));
       seg.style.display = curTab === 'desktop' ? 'inline-flex' : 'none';
+      if (updBar) updBar.classList.toggle('open', curTab === 'update');
+      if (bootCtrls) bootCtrls.classList.toggle('open', curTab === 'boot' && !false);
       if (curTab === 'desktop' && curScreen === 'lock') {
         bg.src = './images/polariz-lock.jpg';
         label.textContent = 'Lock screen preview';
@@ -845,18 +1160,32 @@
       } else {
         bg.src = isWarm ? './images/polariz-warm.jpg' : './images/polariz-bears.png';
         label.textContent = curTab === 'update' ? 'Software Update preview' : curTab === 'welcome' ? 'Welcome preview' : curTab === 'boot' ? 'Boot splash preview' : 'Desktop preview';
-        meta.textContent = isWarm ? 'Polariz Glass · Warm Colors · Smoked Glass' : 'Polariz Glass · Polariz Bears · Arctic Glass';
+        meta.textContent = curTab === 'boot' ? 'Polariz-Lite Aurora boot splash & Web Audio SFX' : (isWarm ? 'Polariz Glass · Warm Colors · Smoked Glass' : 'Polariz Glass · Polariz Bears · Arctic Glass');
+      }
+      if (monNote) {
+        monNote.textContent =
+          curTab === 'desktop'
+            ? 'Hover or click any dock icon to preview open windows, or switch Power & Battery modes.'
+            : curTab === 'update'
+            ? 'Try toggling Hotspot warning, clicking Preferences, or clicking the glowing tray dot in the top bar.'
+            : curTab === 'welcome'
+            ? 'Walk through all 4 steps of the first-login Polariz Welcome wizard.'
+            : 'Click Play with sound for the synthesized aurora chime, or scrub the 16-second timeline.';
       }
       document.getElementById('btn-scr-desk').className = curScreen === 'desktop' ? (isWarm ? 'active-warm' : 'active') : '';
       document.getElementById('btn-scr-lock').className = curScreen === 'lock' ? 'active' : '';
       document.getElementById('wb-warm').classList.toggle('active', isWarm);
       document.getElementById('wb-bears').classList.toggle('active', !isWarm);
+      var ob = document.getElementById('wel-opt-bears');
+      var ow = document.getElementById('wel-opt-warm');
+      if (ob) ob.classList.toggle('active', !isWarm);
+      if (ow) ow.classList.toggle('active', isWarm);
     }
 
     function setTab(tab, btn){
       curTab = tab;
       document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       ['desktop','lock','update','welcome','boot'].forEach(function(id){
         var el = document.getElementById('panel-' + id);
         if (el) el.classList.remove('active');
@@ -864,6 +1193,7 @@
       var target = tab === 'desktop' && curScreen === 'lock' ? 'lock' : tab;
       document.getElementById('panel-' + target).classList.add('active');
       updateStageChrome();
+      if (tab === 'update') renderUpdateStage();
     }
 
     function setScreen(scr){
@@ -875,6 +1205,168 @@
       isWarm = w === 'warm';
       curScreen = 'desktop';
       setTab('desktop', document.querySelector('.tabs button[data-tab="desktop"]'));
+    }
+
+    function setWallpaperKeepTab(w){
+      isWarm = w === 'warm';
+      updateStageChrome();
+    }
+
+    function setWelStep(idx){
+      curWelStep = idx;
+      for (var i = 0; i < 4; i++) {
+        var s = document.getElementById('wel-step-' + i);
+        if (s) s.classList.toggle('active', i === idx);
+      }
+      document.querySelectorAll('.wel-tabs button').forEach(function(b){
+        b.classList.toggle('active', Number(b.getAttribute('data-wstep')) === idx);
+      });
+      var back = document.getElementById('wel-back');
+      var next = document.getElementById('wel-next');
+      if (back) back.style.display = idx > 0 ? 'inline-flex' : 'none';
+      if (next) next.textContent = idx === 0 ? 'Get Started' : idx < 3 ? 'Continue' : 'Restart tour';
+    }
+
+    function clearUpdTimer(){
+      if (updTimer) { clearTimeout(updTimer); updTimer = null; }
+    }
+
+    function tickInstall(){
+      clearUpdTimer();
+      if (curUpdateStage !== 'installing') return;
+      if (updProgress >= 100) {
+        updTimer = setTimeout(function(){ setUpdateStage('restart'); }, 450);
+        return;
+      }
+      updTimer = setTimeout(function(){
+        updProgress = Math.min(100, updProgress + (updProgress < 65 ? 9 : 12));
+        renderUpdateBody();
+        tickInstall();
+      }, 280);
+    }
+
+    function renderUpdateBody(){
+      var inner = document.getElementById('upd-inner');
+      var actions = document.getElementById('upd-actions');
+      var lanEl = document.getElementById('pref-lan');
+      var autoEl = document.getElementById('pref-autocheck');
+      var lanOn = lanEl ? lanEl.checked : true;
+      var autoOn = autoEl ? autoEl.checked : false;
+      if (!inner || !actions) return;
+
+      inner.textContent = '';
+      actions.textContent = '';
+
+      function mk(tag, css, text){
+        var el = document.createElement(tag);
+        if (css) el.style.cssText = css;
+        if (text !== undefined) el.textContent = text;
+        return el;
+      }
+
+      if (curUpdateStage === 'available') {
+        var topRow = mk('div', 'display:flex;justify-content:space-between;align-items:center;gap:8px');
+        var tag = mk('span', 'font-size:9.5px;font-weight:700;letter-spacing:0.08em', 'UPDATES AVAILABLE');
+        tag.className = 'upd-accent';
+        var pill = mk('span', 'background:rgba(255,255,255,0.1);color:#e2e8f0;border-radius:4px;padding:2px 6px;font-size:9.5px;font-weight:600', 'Apps 64.2 MB');
+        topRow.appendChild(tag); topRow.appendChild(pill);
+        inner.appendChild(topRow);
+        inner.appendChild(mk('div', 'font-weight:700;font-size:13px;margin-top:5px;color:#fff', OS_NAME + ' and 3 apps are ready to update'));
+        if (hotspotOn) {
+          var hb = mk('div', '', "You're on a metered mobile hotspot — waiting for Wi-Fi saves data.");
+          hb.className = 'hotspot-box';
+          inner.appendChild(hb);
+        } else if (lanOn) {
+          var lb = mk('div', '', '1 nearby ' + OS_NAME + ' PC found on Wi-Fi — app updates pull locally to save data.');
+          lb.className = 'lan-box';
+          inner.appendChild(lb);
+        }
+        var list = mk('div'); list.className = 'upd-list';
+        list.appendChild(mk('div', 'font-weight:600;color:#f1f5f9', "What's included"));
+        list.appendChild(mk('div', '', '• System: ' + OS_NAME + ' 12.2 (Polariz branding & faster updates)'));
+        list.appendChild(mk('div', '', '• LibreOffice 25.2 (42.1 MB)'));
+        list.appendChild(mk('div', '', '• Kiwix 2.4 (14.6 MB) · Anki 24.11 (7.5 MB)'));
+        inner.appendChild(list);
+
+        var rBtn = mk('button', '', 'Remind Me Tomorrow'); rBtn.type = 'button'; rBtn.className = 'upd-btn-ghost';
+        rBtn.onclick = function(){ setUpdateStage('notify'); };
+        var dBtn = mk('button', '', 'Download & Install'); dBtn.type = 'button'; dBtn.className = 'upd-btn';
+        dBtn.onclick = function(){ updProgress = 10; updDetailsOpen = false; setUpdateStage('installing'); };
+        actions.appendChild(rBtn); actions.appendChild(dBtn);
+      } else if (curUpdateStage === 'installing') {
+        var itag = mk('span', 'font-size:9.5px;font-weight:700;letter-spacing:0.08em', 'UPDATING');
+        itag.className = 'upd-accent';
+        inner.appendChild(itag);
+        inner.appendChild(mk('div', 'font-weight:700;font-size:13px;margin-top:4px;color:#fff', 'Installing updates...'));
+        inner.appendChild(mk('p', 'font-size:11px;color:#cbd5e1;margin:4px 0 0', "You can keep working while this runs. Your computer will let you know when it's done."));
+        var tr = mk('div'); tr.className = 'upd-prog-track';
+        var fi = mk('div'); fi.className = 'upd-prog-fill'; fi.style.width = updProgress + '%';
+        tr.appendChild(fi); inner.appendChild(tr);
+        var pRow = mk('div', 'display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;color:#94a3b8');
+        pRow.appendChild(mk('span', '', updProgress < 28 ? 'Updating apps...' : updProgress < 78 ? 'Updating ' + OS_NAME + '...' : 'Finalizing update for your next restart...'));
+        var pct = mk('span', '', updProgress + '%'); pct.className = 'mono';
+        pRow.appendChild(pct); inner.appendChild(pRow);
+        var detBtn = mk('button', '', updDetailsOpen ? 'Hide technical details' : 'Show technical details');
+        detBtn.type = 'button'; detBtn.className = 'upd-details-btn';
+        detBtn.onclick = function(){ updDetailsOpen = !updDetailsOpen; renderUpdateBody(); };
+        inner.appendChild(detBtn);
+        var detBox = mk('div', '', updProgress < 28 ? 'flatpak update --system -y --noninteractive' : 'bootc upgrade (' + updProgress + '%)');
+        detBox.className = 'upd-details-box mono' + (updDetailsOpen ? ' open' : '');
+        inner.appendChild(detBox);
+
+        var cBtn = mk('button', '', 'Close'); cBtn.type = 'button'; cBtn.className = 'upd-btn-ghost'; cBtn.disabled = true;
+        var iBtn = mk('button', '', 'Installing...'); iBtn.type = 'button'; iBtn.className = 'upd-btn'; iBtn.disabled = true;
+        actions.appendChild(cBtn); actions.appendChild(iBtn);
+      } else if (curUpdateStage === 'restart') {
+        inner.appendChild(mk('span', 'font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#34d399', 'READY TO RESTART'));
+        inner.appendChild(mk('div', 'font-weight:700;font-size:13px;margin-top:5px;color:#fff', 'Restart to finish updating'));
+        inner.appendChild(mk('p', 'font-size:11.5px;color:#cbd5e1;margin:6px 0 0;line-height:1.5', "Your app updates are already live. Restart whenever you're ready to finish applying " + OS_NAME + ' 12.2.'));
+        var rl = mk('button', '', 'Remind Me Tomorrow'); rl.type = 'button'; rl.className = 'upd-btn-ghost';
+        rl.onclick = function(){ setUpdateStage('notify'); };
+        var rn = mk('button', '', 'Restart Now'); rn.type = 'button'; rn.className = 'upd-btn';
+        rn.onclick = function(){ setUpdateStage('up-to-date'); };
+        actions.appendChild(rl); actions.appendChild(rn);
+      } else {
+        inner.appendChild(mk('span', 'font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#34d399', 'UP TO DATE'));
+        inner.appendChild(mk('div', 'font-weight:700;font-size:13px;margin-top:5px;color:#fff', OS_NAME + ' and your apps are up to date'));
+        inner.appendChild(mk('p', 'font-size:11.5px;color:#cbd5e1;margin:6px 0 0;line-height:1.5', autoOn ? 'Updates are checked quietly in the background without draining mobile hotspot data.' : 'Automatic checks are paused. Click below anytime to check manually.'));
+        inner.appendChild(mk('div', 'font-size:10px;color:#94a3b8;margin-top:8px', 'Last checked: Just now'));
+        var cl = mk('button', '', 'Close'); cl.type = 'button'; cl.className = 'upd-btn-ghost';
+        cl.onclick = function(){ setUpdateStage('notify'); };
+        var chk = mk('button', '', 'Check for Updates'); chk.type = 'button'; chk.className = 'upd-btn';
+        chk.onclick = function(){ setUpdateStage('available'); };
+        actions.appendChild(cl); actions.appendChild(chk);
+      }
+    }
+
+    function renderUpdateStage(){
+      document.querySelectorAll('.upd-stages button').forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-ustage') === curUpdateStage);
+      });
+      var nv = document.getElementById('upd-notify-view');
+      var wv = document.getElementById('upd-win-view');
+      if (nv) nv.style.display = curUpdateStage === 'notify' ? 'flex' : 'none';
+      if (wv) wv.style.display = curUpdateStage === 'notify' ? 'none' : 'flex';
+      var dot = document.getElementById('upd-tray-dot');
+      if (dot) {
+        dot.className = 'upd-tray-dot' + (curUpdateStage === 'restart' ? ' restart' : curUpdateStage === 'up-to-date' ? ' hidden' : '');
+      }
+      if (curUpdateStage !== 'notify') renderUpdateBody();
+    }
+
+    function setUpdateStage(st){
+      curUpdateStage = st;
+      if (st === 'installing' && updProgress >= 100) updProgress = 10;
+      if (st !== 'installing') clearUpdTimer();
+      var p = document.getElementById('upd-prefs');
+      if (p && st !== 'available') p.classList.remove('open');
+      renderUpdateStage();
+      if (st === 'installing') tickInstall();
+    }
+
+    function toggleUpdPrefs(){
+      var p = document.getElementById('upd-prefs');
+      if (p) p.classList.toggle('open');
     }
 
     // Polariz-Lite Aurora boot splash canvas & synthesized Web Audio SFX
@@ -943,19 +1435,42 @@
         [587.3,659.3,740,880,987.8,1174.7,1318.5,1480,1760].forEach(function(f,i){ bell(f, 1.8 + i * 0.2, 0.06, 2.5); });
         [1174.7,1480,1760,2217,2349].forEach(function(f,i){ bell(f, 7 + i * 0.18, 0.08, 4); });
       }
+      var muted = false;
       window.auroraPlaySound = function(){
-        t = 0; run = true;
+        t = 0; run = true; muted = false;
         var pb = document.getElementById('aurora-pause-btn');
+        var mb = document.getElementById('aurora-mute-btn');
         if (pb) pb.textContent = 'Pause';
+        if (mb) mb.textContent = 'Mute';
         playSound();
       };
       window.auroraTogglePause = function(){
         run = !run;
         var pb = document.getElementById('aurora-pause-btn');
         if (pb) pb.textContent = run ? 'Pause' : 'Play';
-        if (ac) { if (run) ac.resume(); else ac.suspend(); }
+        if (ac) { if (run && !muted) ac.resume(); else ac.suspend(); }
       };
-      window.auroraMute = stopAudio;
+      window.auroraToggleMute = function(){
+        muted = !muted;
+        var mb = document.getElementById('aurora-mute-btn');
+        if (mb) mb.textContent = muted ? 'Muted' : 'Mute';
+        if (muted) stopAudio();
+        else if (run && ac) ac.resume();
+      };
+      window.auroraMute = window.auroraToggleMute;
+      window.auroraReplay = function(){
+        t = 0; run = true;
+        var pb = document.getElementById('aurora-pause-btn');
+        if (pb) pb.textContent = 'Pause';
+        if (!muted) playSound();
+      };
+      window.auroraScrub = function(val){
+        t = Number(val) || 0;
+        run = false;
+        var pb = document.getElementById('aurora-pause-btn');
+        if (pb) pb.textContent = 'Play';
+        stopAudio();
+      };
 
       function ray(col){
         var s = document.createElement('canvas'); s.width = 64; s.height = 256;
@@ -1077,6 +1592,7 @@
         x.fillStyle = '#22e6ff'; x.fillRect(W / 2 - 150, 670, 300 * ph(0.2, 15.0), 5);
         x.globalAlpha = 1;
       }
+      var lastUi = 0;
       function loop(now){
         if (last !== null && run){
           var dt = Math.min(0.1, (now - last) / 1000);
@@ -1085,6 +1601,14 @@
         last = now;
         if (t > 16){ t = 0; stopAudio(); }
         draw();
+        if (now - lastUi > 80) {
+          lastUi = now;
+          var phase = t < 2.2 ? 'Rim & starfield' : t < 5.0 ? 'Aurora rising' : t < 7.0 ? 'Wordmark reveal' : t < 12.0 ? 'Preparing desktop' : 'Finishing boot';
+          var phEl = document.getElementById('aurora-phase');
+          var scEl = document.getElementById('aurora-scrub');
+          if (phEl) phEl.textContent = t.toFixed(1) + 's / 16s · ' + phase;
+          if (scEl && document.activeElement !== scEl) scEl.value = t.toFixed(1);
+        }
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
@@ -1094,9 +1618,9 @@
       document.querySelectorAll('.p-slider button').forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
       var map = {
-        saver: { src: 'Battery 74%', prof: 'resilient-battery', note: 'Max battery runtime · Powersave on' },
-        balanced: { src: 'AC / Inverter', prof: 'resilient-ac', note: 'Fast flush safety · Efficient CPU' },
-        perf: { src: 'AC / Grid', prof: 'throughput-performance', note: 'Full CPU boost · Higher draw' }
+        saver: { src: 'Battery 74%', prof: 'resilient-battery', note: 'Max UPS runtime · Wi-Fi/USB/audio powersave on' },
+        balanced: { src: 'AC / Inverter', prof: 'resilient-ac', note: 'Fast flush safety · Efficient CPU & display' },
+        perf: { src: 'AC / Grid', prof: 'throughput-performance', note: 'Full CPU boost · Higher power draw' }
       };
       var m = map[mode];
       document.getElementById('pwr-src').textContent = m.src;
@@ -1106,9 +1630,12 @@
 
     function toggleHotspot(){
       hotspotOn = !hotspotOn;
-      document.getElementById('hs-warn').style.display = hotspotOn ? 'block' : 'none';
-      document.getElementById('lan-box').style.display = hotspotOn ? 'none' : 'block';
-      document.getElementById('hs-btn').textContent = hotspotOn ? 'Hotspot warning: On' : 'Wi-Fi mode';
+      var btn = document.getElementById('hs-btn');
+      if (btn) {
+        btn.textContent = hotspotOn ? 'Hotspot warning: On' : 'Wi-Fi mode';
+        btn.classList.toggle('wifi', !hotspotOn);
+      }
+      if (curTab === 'update' && curUpdateStage !== 'notify') renderUpdateBody();
     }
 
     function copyCmd(btn){
