@@ -151,7 +151,7 @@
     .monitor.warm .p-slider button.active { background: #e2b88f; color: #1c1917; }
     .dock-wrap { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; z-index: 8; }
     .dock-area { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
-    .dock-preview { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 12; display: none; }
+    .dock-preview { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 10px; z-index: 12; display: none; }
     .dock-preview.open { display: block; }
     .dock-prev-card { width: 218px; border-radius: 12px; border: 1px solid rgba(155,238,255,0.45); background: rgba(11,22,40,0.92); padding: 10px; box-shadow: 0 14px 34px rgba(0,0,0,0.58); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #f1f5f9; }
     .monitor.warm .dock-prev-card { border-color: rgba(255,255,255,0.22); background: rgba(23,20,21,0.94); }
@@ -1029,7 +1029,23 @@
     var updDetailsOpen = false;
     var curWelStep = 0;
     var hoveredDock = null;
+    var dockCloseTimer = null;
     var runningApps = { Files: true, Browser: true, Konsole: true };
+
+    function cancelDockClose(){
+      if (dockCloseTimer !== null) {
+        clearTimeout(dockCloseTimer);
+        dockCloseTimer = null;
+      }
+    }
+    function scheduleDockClose(){
+      cancelDockClose();
+      dockCloseTimer = setTimeout(function(){
+        hoveredDock = null;
+        dockCloseTimer = null;
+        renderDockPreview();
+      }, 280);
+    }
 
     function renderDockPreview(){
       var box = document.getElementById('dock-preview');
@@ -1055,6 +1071,7 @@
         closeBtn.textContent = '×';
         closeBtn.onclick = function(ev){
           ev.stopPropagation();
+          cancelDockClose();
           runningApps[hoveredDock] = false;
           hoveredDock = null;
           renderDock();
@@ -1064,7 +1081,7 @@
         var body = document.createElement('button');
         body.type = 'button';
         body.className = 'dock-prev-body';
-        body.onclick = function(){ hoveredDock = null; renderDockPreview(); };
+        body.onclick = function(){ cancelDockClose(); hoveredDock = null; renderDockPreview(); };
         if (item) {
           var im = document.createElement('img');
           im.src = item.src; im.alt = '';
@@ -1099,8 +1116,9 @@
         b.type = 'button';
         b.className = 'dock-item';
         b.title = item.label;
-        b.onmouseenter = function(){ hoveredDock = item.label; renderDockPreview(); };
+        b.onmouseenter = function(){ cancelDockClose(); hoveredDock = item.label; renderDockPreview(); };
         b.onclick = function(){
+          cancelDockClose();
           runningApps[item.label] = true;
           hoveredDock = item.label;
           renderDock();
@@ -1114,9 +1132,15 @@
         bar.appendChild(b);
       });
     }
-    var dockArea = document.getElementById('dock-area');
-    if (dockArea) {
-      dockArea.addEventListener('mouseleave', function(){ hoveredDock = null; renderDockPreview(); });
+    var dockBarEl = document.getElementById('dock-bar');
+    var dockPreviewEl = document.getElementById('dock-preview');
+    if (dockBarEl) {
+      dockBarEl.addEventListener('mouseenter', cancelDockClose);
+      dockBarEl.addEventListener('mouseleave', scheduleDockClose);
+    }
+    if (dockPreviewEl) {
+      dockPreviewEl.addEventListener('mouseenter', cancelDockClose);
+      dockPreviewEl.addEventListener('mouseleave', scheduleDockClose);
     }
     renderDock();
 
